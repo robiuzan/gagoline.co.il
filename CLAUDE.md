@@ -26,8 +26,10 @@
 - **Prices are confirmed (owner, 2026-11-13); the warranty length is not stated (owner, same day).**
   The four ranges in `priceRows` (`lib/content.ts`) are the only prices the site may state, always
   as ranges "להתרשמות", and always read from that table — see §5. "אחריות בכתב" stays unqualified.
-  Confirmed the same day and shown in the trust row: קבלן רשום (number not given), ביטוח צד ג׳, and a same-day
-  visit for an active leak in the rainy season — nothing wider
+  Confirmed the same day and shown in the trust row: ביטוח צד ג׳ and a same-day visit for an active
+  leak in the rainy season — nothing wider. Also confirmed that day: the quote visit is free, the
+  tarring and sheet ranges include removing old layers, we correct slopes, we move rooftop
+  equipment. **Not** קבלן רשום — the owner has no registration number, so the title stays off
   ([docs/business-facts.md](docs/business-facts.md) §D).
 
 > ℹ️ **Images are illustrations, never evidence (owner decision 2026-10-28).** Every content page

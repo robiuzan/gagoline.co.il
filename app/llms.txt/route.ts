@@ -41,9 +41,10 @@ import { articles } from "@/content/articles";
  *   - business hours, and any response time other than the one confirmed below (§E)
  *   - any named person (§B)
  *
- * CONFIRMED BY THE OWNER ON 2026-11-13, and therefore stated: registered contractor (קבלן רשום),
- * third-party insurance (ביטוח צד ג׳), and a same-day visit for an active leak in the rainy season —
- * worded exactly that narrowly.
+ * CONFIRMED BY THE OWNER ON 2026-11-13, and therefore stated: third-party insurance (ביטוח צד ג׳);
+ * a same-day visit for an active leak in the rainy season, worded exactly that narrowly; a free
+ * quote visit; and, for tarring and bituminous sheets, that the range includes removing old layers.
+ * NOT stated: "קבלן רשום" — the owner has no registration number (business-facts §C).
  *
  * `force-static` is required: `output: "export"` has no server, so this must be evaluated at build
  * time and written to out/llms.txt.
@@ -131,8 +132,9 @@ function body(): string {
 - תחום: איטום גגות ואיטום מבנים
 - פועל מאז: ${siteConfig.founded}
 - אזור שירות: ${siteConfig.serviceArea}
-- קבלן רשום, עם ביטוח צד ג׳
+- ביטוח צד ג׳
 - נזילה פעילה בעונת הגשמים: ביקור באותו יום
+- ביקור להצעת מחיר: ללא תשלום. איתור נזילה הוא שירות אבחון בתשלום, ומחירו מופיע בטווחי המחיר
 - אתר: ${base}/
 
 ## שירותים (${services.length})
@@ -144,7 +146,7 @@ ${serviceLines}
 ${coreLine}
 ${priceLines}
 
-הטווחים מובאים להתרשמות ואינם הצעת מחיר. המחיר המחייב ניתן בכתב, לאחר ביקור ואבחון בשטח: [מה קובע את המחיר](${base}/pricing/). ${unpricedIn} לא מפורסם טווח.
+הטווחים מובאים להתרשמות ואינם הצעת מחיר. בזיפות ובאיטום ביריעות, הטווח כולל גם הסרת שכבות ישנות כשהיא נדרשת. המחיר המחייב ניתן בכתב, לאחר ביקור ואבחון בשטח: [מה קובע את המחיר](${base}/pricing/). ${unpricedIn} לא מפורסם טווח.
 
 ## אזורי שירות (${cities.length})
 

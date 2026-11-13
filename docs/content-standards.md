@@ -166,8 +166,11 @@ featured snippet lifts.
 the twenty-three cities, the service area "תל אביב והמרכז — עד רדיוס 50 ק״מ", the founding year **2014**
 and anything derived from it ("מאז 2014", "מעל עשור"), the diagnosis-first method as a described
 process, "אחריות בכתב" as an unqualified statement that a written warranty is given, and — since the
-owner confirmed them on **2026-11-13** — the four price ranges in `priceRows`, "קבלן רשום", "ביטוח צד ג׳",
-and a same-day visit for an active leak in the rainy season (worded exactly that narrowly).
+owner confirmed them on **2026-11-13** — the four price ranges in `priceRows`, "ביטוח צד ג׳", a
+same-day visit for an active leak in the rainy season (worded exactly that narrowly), a free quote
+visit, that the tarring and sheet ranges include removing old layers, that we correct roof slopes,
+and that we move rooftop heaters and AC units ourselves. **Not** "קבלן רשום": the owner has no
+registration number (business-facts §C), so the title stays off the site.
 
 **How a confirmed price is stated.** Always as a range "להתרשמות", next to the sentence that the
 binding price is given in writing after a visit. Always **read from `priceRows`** — through

@@ -147,9 +147,13 @@ export const trustStats = [
  *
  * Every badge is a confirmed fact:
  *   - "פעילים מאז 2014" — the manifest's foundedYear;
- *   - "קבלן רשום", "ביטוח צד ג׳" and the same-day winter visit — confirmed by the owner in chat on
- *     2026-11-13 (docs/business-facts.md §B/§C/§E). The registration NUMBER was not given, so it is
- *     not shown; add it to the label the day it is (§C);
+ *   - "ביטוח צד ג׳" and the same-day winter visit — confirmed by the owner in chat on 2026-11-13
+ *     (docs/business-facts.md §C/§E);
+ *   - NOT "קבלן רשום". It shipped on 2026-11-13 and came off the same day: asked for the
+ *     registration number, the owner answered "i dont have one". Registration in פנקס הקבלנים always
+ *     comes with a number, so the two answers cannot both stand — and the title is a legal status
+ *     (the register kept under the contractors' registration law), not a description. It returns
+ *     only with the number (§C);
  *   - "אחריות בכתב" — free to state, and the owner chose on 2026-11-13 that no length is published;
  *   - "אבחון לפני כל איטום" — the described method (content-standards §6).
  * The same-day line is worded exactly as the owner confirmed it — an ACTIVE leak, in the RAINY
@@ -159,7 +163,6 @@ export const entityLine = `${siteConfig.name} — ${services[0].name} בתל א�
 
 export type BadgeIcon =
   | "CalendarCheck"
-  | "BadgeCheck"
   | "ShieldCheck"
   | "FileCheck"
   | "Search"
@@ -167,7 +170,6 @@ export type BadgeIcon =
 
 export const trustBadges: readonly { icon: BadgeIcon; label: string }[] = [
   { icon: "CalendarCheck", label: `פעילים מאז ${siteConfig.founded}` },
-  { icon: "BadgeCheck", label: "קבלן רשום" },
   { icon: "ShieldCheck", label: "ביטוח צד ג׳" },
   { icon: "FileCheck", label: "אחריות בכתב" },
   { icon: "Search", label: "אבחון לפני כל איטום" },
@@ -179,9 +181,9 @@ export const trustBadges: readonly { icon: BadgeIcon; label: string }[] = [
  * copy never belongs in JSX (CLAUDE.md §2 rule 6).
  *
  * `title`, `lead`, `points` and the form strings are the owner-era wording, moved unchanged.
- * Two of them are still 🔶 and are deliberately neither expanded nor repeated anywhere new:
- * "צוות מקצועי משלנו" (business-facts §B) and "הצעת מחיר חינם" — the price table on the same page
- * lists the diagnosis visit from 250 ₪, and whether that fee is credited is still open (§D).
+ * "הצעת מחיר חינם" is confirmed: the owner said in chat on 2026-11-13 that the quote visit is free
+ * (business-facts §D); leak detection is a separate, priced service, and /pricing/ says so.
+ * "צוות מקצועי משלנו" is still 🔶 (§B) and is deliberately neither expanded nor repeated anywhere new.
  *
  * `eyebrow` is new: brand + core service + area in the first visible line of the page, which the
  * H1 does not carry.
@@ -390,7 +392,7 @@ export const unpricedMethodsNote =
 export const faqs = [
   {
     q: "כמה עולה איטום גג?",
-    a: `${priceSentence("roof-sealing")} אלה טווחים להתרשמות: בתוך כל טווח, המחיר נקבע לפי שטח הגג וכמות פרטי הקצה — מעקות, נקזים ומעברי צנרת. המחיר המחייב ניתן בהצעה כתובה, אחרי ביקור בגג.`,
+    a: `${priceSentence("roof-sealing")} הטווחים הם להתרשמות, וכוללים הסרת שכבות ישנות. בתוך כל טווח, המחיר נקבע לפי שטח הגג וכמות פרטי הקצה. המחיר המחייב ניתן בהצעה כתובה אחרי ביקור, והביקור להצעת מחיר ללא תשלום.`,
   },
   {
     q: "כמה זמן מחזיק איטום גג ומה האחריות?",
@@ -511,13 +513,16 @@ export const pricingContent = {
     "ללא התחייבות",
   ],
   answerQ: "כמה עולה איטום גג?",
-  answerA: `${priceSentence("roof-sealing")} בתוך כל טווח, המחיר נקבע לפי שטח הגג, כמות פרטי הקצה, מצב המשטח והנגישות. המחיר המחייב ניתן בכתב אחרי ביקור, ולא בטלפון.`,
+  answerA: `${priceSentence("roof-sealing")} הטווחים כוללים הסרת שכבות ישנות. בתוך כל טווח, המחיר נקבע לפי שטח הגג, כמות פרטי הקצה, מצב המשטח והנגישות. המחיר המחייב ניתן בכתב אחרי ביקור, והביקור להצעת מחיר ללא תשלום.`,
 
   intro: [
     "הטווחים שבטבלה נועדו לתת סדר גודל לפני שמזמינים ביקור, לא להיות הצעת מחיר. הם משתנים לפי מצב הגג בפועל, ואנחנו מעדיפים להגיד את זה מראש מאשר לתת מספר בטלפון ולתקן אותו אחר כך.",
   ],
 
-  /** What actually moves the number. Trade-general; no business fact stated. */
+  /**
+   * What actually moves the number. Trade-general, with one business fact: removing old layers is
+   * inside the tarring and sheet ranges (the owner, in chat, 2026-11-13 — business-facts §D).
+   */
   factorsTitle: "מה קובע את המחיר בפועל",
   factors: [
     {
@@ -526,7 +531,7 @@ export const pricingContent = {
     },
     {
       title: "כמה שכבות צריך להסיר",
-      body: "גג שחודש כמה פעמים נושא ערימת שכבות ישנות. הסרה ופינוי שלהן היא עבודה בפני עצמה, ולעיתים היא החלק היקר יותר מהאיטום עצמו.",
+      body: "גג שחודש כמה פעמים נושא ערימת שכבות ישנות. בזיפות ובאיטום ביריעות ההסרה כלולה בטווח המחיר למ״ר, אבל היא מהגורמים העיקריים שמזיזים גג מקצה אחד של הטווח לקצה השני.",
     },
     {
       title: "כמות פרטי הקצה",
@@ -574,6 +579,12 @@ export const pricingContent = {
     {
       q: "למה אי אפשר לקבל מחיר בטלפון?",
       a: "כי המשתנים שקובעים את המחיר לא נראים מהטלפון: כמה שכבות ישנות יש על הגג, מה מצב השיפועים, כמה פרטי קצה יש ומה מצב הבטון. מספר שנמסר בלי לראות אותם הוא ניחוש — ובדרך כלל הוא מתברר כנמוך מדי בדיוק אחרי שהעבודה כבר התחילה.",
+    },
+    // Confirmed by the owner in chat on 2026-11-13 (business-facts §D): the quote visit is free.
+    // Whether the leak-detection fee is credited against the job is still open, so it is not said.
+    {
+      q: "הביקור להצעת מחיר עולה כסף?",
+      a: `לא. ביקור שבו בודקים את הגג ונותנים הצעת מחיר כתובה לעבודת איטום הוא ללא תשלום. כשצריך קודם לאתר מאיפה נכנסת נזילה, זה שירות נפרד, איתור נזילה, שמחפש את מקור המים. ${priceSentence("leak-detection")}`,
     },
     {
       q: "מה כדאי לשאול לפני שמזמינים ביקור?",

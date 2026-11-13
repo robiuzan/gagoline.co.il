@@ -1,17 +1,9 @@
-import {
-  BadgeCheck,
-  CalendarCheck,
-  Clock,
-  FileCheck,
-  Search,
-  ShieldCheck,
-} from "lucide-react";
+import { CalendarCheck, Clock, FileCheck, Search, ShieldCheck } from "lucide-react";
 import { entityLine, trustBadges, type BadgeIcon } from "@/lib/content";
 import { Container } from "@/components/ui/Container";
 
 const icons: Record<BadgeIcon, typeof Search> = {
   CalendarCheck,
-  BadgeCheck,
   ShieldCheck,
   FileCheck,
   Search,

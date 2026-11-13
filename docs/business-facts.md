@@ -90,15 +90,15 @@ use to verify who they are letting onto their roof.
 Google Business Profile anywhere on the site. Combined with §A, the site currently has **negative**
 social proof: placeholder reviews are worse than none.
 
-| Field                            | Why it's needed                                                                                                                          | Lands in                  | Value                                                                                                                                                      | Status         |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
-| Google Business Profile URL      | The top local-SEO lever; `sameAs`; the source that would make `aggregateRating` legitimate                                               | Roster `schema.sameAs`    |                                                                                                                                                            | 🔶             |
-| Facebook / Instagram URLs        | `sameAs`; entity corroboration. Before/after roof work is natural Instagram content                                                      | Roster `schema.sameAs`    |                                                                                                                                                            | 🔶             |
-| Review count + average rating    | `AggregateRating`. **Only ships with a verifiable public source** — an unsourced rating is a Rich Results failure and a policy violation | content.ts `testimonials` |                                                                                                                                                            | 🔶             |
-| Licence / certification          | Expertise signal; רישיון/תעודה/מוסמך appear **zero times** in the repo                                                                   | content.ts `credentials`  | Registered contractor — see the קבלן רשום row. No other licence or certification confirmed                                                                 | 🔶             |
-| Insurance (ביטוח צד ג׳)          | Standard trade trust signal, and the one homeowners ask about for roof work                                                              | content.ts `credentials`  | **Yes.** Owner, in chat, 2026-11-13. Shown as a trust badge; no insurer or policy is named                                                                 | ✅             |
-| Manufacturer / material training | Names the sealing systems actually used — the differentiator the copy gestures at                                                        | content.ts `credentials`  |                                                                                                                                                            | 🔶             |
-| Trade association / קבלן רשום    | Authority signal specific to construction trades in Israel                                                                               | content.ts `credentials`  | **קבלן רשום — yes.** Owner, in chat, 2026-11-13. **The registration number was not given** — it is not shown until it is (add it to the trustBadges label) | ✅ / 🔶 number |
+| Field                            | Why it's needed                                                                                                                          | Lands in                  | Value                                                                                                                               | Status |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| Google Business Profile URL      | The top local-SEO lever; `sameAs`; the source that would make `aggregateRating` legitimate                                               | Roster `schema.sameAs`    |                                                                                                                                     | 🔶     |
+| Facebook / Instagram URLs        | `sameAs`; entity corroboration. Before/after roof work is natural Instagram content                                                      | Roster `schema.sameAs`    |                                                                                                                                     | 🔶     |
+| Review count + average rating    | `AggregateRating`. **Only ships with a verifiable public source** — an unsourced rating is a Rich Results failure and a policy violation | content.ts `testimonials` |                                                                                                                                     | 🔶     |
+| Licence / certification          | Expertise signal; רישיון/תעודה/מוסמך appear **zero times** in the repo                                                                   | content.ts `credentials`  | None confirmed. See the קבלן רשום row                                                                                               | 🔶     |
+| Insurance (ביטוח צד ג׳)          | Standard trade trust signal, and the one homeowners ask about for roof work                                                              | content.ts `credentials`  | **Yes.** Owner, in chat, 2026-11-13. Shown as a trust badge; no insurer or policy is named                                          | ✅     |
+| Manufacturer / material training | Names the sealing systems actually used — the differentiator the copy gestures at                                                        | content.ts `credentials`  |                                                                                                                                     | 🔶     |
+| Trade association / קבלן רשום    | Authority signal specific to construction trades in Israel                                                                               | content.ts `credentials`  | **Not shown.** Ticked as true in chat on 2026-11-13, then, asked for the number the same day: "i dont have one". See the note below | 🔶     |
 
 ## D. Commercial terms
 
@@ -115,6 +115,10 @@ day: no number. `trustStats` lost its "עד 10 שנים" row on 2026-08-17 and i
 | סיוד והלבנת גגות — real ₪/m²                 | The same — and see the open note under this table                                            | content.ts `priceRows`    | 14–18 ₪ למ״ר, for **lime whitewash (סיוד)**. Owner, in chat, 2026-11-13 — the range and, in a second answer the same day, what it buys | ✅     |
 | איתור נזילות — visit and diagnosis fee       | The price of the first step of every job                                                     | content.ts `priceRows`    | החל מ-250 ₪. The same answer                                                                                                           | ✅     |
 | איתור נזילות — is the fee credited?          | "Is it waived if we do the job?" is the #1 pre-purchase question                             | content.ts                |                                                                                                                                        | 🔶     |
+| Quote visit — free?                          | The hero promises "הצעת מחיר חינם" one screen above a priced diagnosis visit                 | content.ts                | **Yes, free.** Owner, in chat, 2026-11-13. Leak detection stays a separate, priced service                                             | ✅     |
+| Removing old layers — inside the ranges?     | Decides whether a cheap-looking range grows on the roof                                      | content.ts, service-depth | **Yes.** Owner, in chat, 2026-11-13. Stated for tarring and bituminous sheets (the two sealing ranges). Levelling is not covered by it | ✅     |
+| Slope correction                             | Three service pages listed slope work as not included                                        | service-depth             | **We do it.** Owner, in chat, 2026-11-13. Its price was not discussed: the site says the scope is set at the visit                     | ✅     |
+| Rooftop equipment (heaters, AC units)        | "Who moves the solar heater?" is a standard pre-job question                                 | service-depth             | **We move them.** Owner, in chat, 2026-11-13. Who disconnects plumbing or refrigerant lines, and the price, were not discussed         | ✅     |
 | A range for the four services without a row  | איטום גגות as a whole, מרפסות, קירות חיצוניים, מרתפים show how the price is built, no number | content.ts `priceRows`    |                                                                                                                                        | 🔶     |
 | Minimum job size / call-out radius surcharge | Sets expectations for the far end of the 50 km radius                                        | content.ts                |                                                                                                                                        | 🔶     |
 | What a quote includes / excludes             | AEO answer-block material; the top service-page gap                                          | content.ts `serviceDepth` |                                                                                                                                        | 🔶     |
@@ -142,12 +146,13 @@ day: no number. `trustStats` lost its "עד 10 שנים" row on 2026-08-17 and i
 >      the acrylic coating is a different job the range does not cover. One loose end: the approved
 >      image `services-roof-whitening-main` has an alt that names "ציפוי אלסטומרי"; the alt of an
 >      approved image is changed on the review board, not by hand (CLAUDE.md §14).
->   2. **"קבלו הצעת מחיר חינם"** in the homepage hero sits one screen above "איתור נזילות (ביקור
->      ואבחון) — החל מ-250 ₪". Is a quote visit free when no diagnosis is needed? The wording was
->      left exactly as it was.
+>   2. ✅ **"קבלו הצעת מחיר חינם" — resolved the same day.** Asked whether the quote visit is free,
+>      given the priced diagnosis visit, the owner answered yes. `/pricing/` now has a FAQ that
+>      separates the two (a free visit for a sealing quote; leak detection as its own priced
+>      service), and `llms.txt` says the same. Whether the diagnosis fee is credited stays open.
 
 > ✅ **Resolved 2026-11-13 — insurance, registered contractor, same-day winter visit (the owner,
-> in chat).** The first answer ticked all three and "None confirmed yet", so nothing was shown. Asked
+> in chat). "קבלן רשום" was withdrawn later the same day — see the note at the end of this block.** The first answer ticked all three and "None confirmed yet", so nothing was shown. Asked
 > again the same day — "Which ones are TRUE for גגוליין today and may be shown as fact?" — the owner
 > ticked **ביטוח צד ג׳, קבלן רשום and the same-day winter visit**, and not "None".
 >
@@ -156,19 +161,31 @@ day: no number. `trustStats` lost its "עד 10 שנים" row on 2026-08-17 and i
 > - **Exactly as narrow as confirmed.** Same day = an active leak, in the rainy season. No hour, no
 >   "24/7", no response time for any other case, no surcharge. The announcement bar was NOT changed:
 >   its wording has its own owner sign-off (CLAUDE.md §13).
-> - **Still open.** The registration number. The insurer is not named and need not be.
-
-> 🔶 **Open questions found by the 2026-11-13 audit** — each stays advice-only on the site until
-> answered:
+> - **Still open.** The insurer is not named and need not be.
 >
-> - Are removal of old layers and levelling inside the price ranges, or quoted on top? The site now
->   says removal "is a job in its own right, assessed at the visit".
-> - Rooftop equipment (solar heaters, collectors, AC units): who disconnects, lifts and reconnects
->   them — us, a subcontractor or the customer — and is it itemised in the quote?
-> - Slope correction or adding a drain before sealing: offered, and quoted separately? Three service
->   pages list slope work as not included; the guides now describe it as advice, not as our step.
-> - A lead marked "נזילה פעילה" in the form: who reads it, and within what hours?
-> - "הצעת מחיר כתובה ומפורטת": the site states it as method; confirm every quote is itemised by stage.
+> 🔶 **"קבלן רשום" came off the site the same day (2026-11-13).** Asked for the registration number
+> so it could sit next to the badge, the owner answered "i dont have one". Registration in פנקס
+> הקבלנים always carries a number, so "registered, without a number" cannot both be true, and the
+> title is a legal status, not a description. Treated as unconfirmed — the rule for a
+> self-contradicting answer — and removed from `trustBadges` (the trust row on 34 pages) and from
+> `llms.txt`. It returns only with the number; the owner can look it up on the Registrar of
+> Contractors' public search.
+
+> **Open questions found by the 2026-11-13 audit — answered by the owner in chat the same day:**
+>
+> - ✅ Removal of old layers is inside the price ranges ("yes"). The tarring, sheet and
+>   roof-sealing price notes, the `/pricing/` factor, the two price answers, a guide and `llms.txt`
+>   now say so. **Levelling (יישור המשטח) was not asked** and is still "assessed at the visit".
+> - ✅ Rooftop equipment: "us". The roof-sealing and tarring FAQs say we move it and put it back.
+>   Not asked, so not stated: who disconnects plumbing or refrigerant lines, whether it is itemised,
+>   whether it costs extra. The balcony and wall FAQs still mention an AC technician as advice.
+> - ✅ Slope correction: "yes". Slope work came off the "not included" lists of the roof-sealing,
+>   tarring and sheet pages, and the roof-sealing FAQ answers it. Not asked: its price.
+> - 🔶 A lead marked "נזילה פעילה" in the form: who reads it, and within what hours? Owner: "not
+>   sure". The site promises nothing about form response times, and the hero tells an active leak
+>   to call.
+> - 🔶 "הצעת מחיר כתובה ומפורטת": the site states it as method; confirm every quote is itemised by
+>   stage. Not asked yet.
 
 ## E. Coverage & location
 
