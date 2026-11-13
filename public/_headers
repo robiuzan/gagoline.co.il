@@ -65,3 +65,22 @@
 # So: zero benefit, real harm. HTML gets no Cache-Control from this file until a zone Cache Rule
 # exists to make it mean something — that is an owner action in the dashboard, like every other
 # zone setting (CLAUDE.md §12). Do not "fix" this by adding the rule back; finding 2 is why.
+
+# THE PAGES HOSTNAME IS A SECOND PUBLIC COPY OF THE WHOLE SITE — keep it out of every index.
+#
+# Measured live 2026-11-13: https://gagoline.pages.dev/ answers 200 with the full site and no
+# X-Robots-Tag, while www now 301s to the apex. Every page's canonical points at gagoline.co.il,
+# which only asks a crawler to prefer the apex; it does not stop the copy being crawled, rendered
+# or clustered. Google's selected canonical for "/" was a foreign domain on 2026-10-13 (backlog
+# §1.1), so a spare live copy of the site is not something to leave lying around.
+#
+# This is the rule Cloudflare documents for exactly this case. The match is on the HOSTNAME, so
+# gagoline.co.il never receives the header. The second rule covers per-deploy preview hosts
+# (<hash>.gagoline.pages.dev). After the next deploy, verify:
+#   curl -sI https://gagoline.pages.dev/ | grep -i x-robots-tag     -> noindex
+#   curl -sI https://gagoline.co.il/     | grep -i x-robots-tag     -> (nothing)
+https://gagoline.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.gagoline.pages.dev/*
+  X-Robots-Tag: noindex

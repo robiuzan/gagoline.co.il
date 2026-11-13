@@ -71,19 +71,30 @@ damp, which then appear verbatim on the **basement sealing** and **roof whitenin
 
 ## 3. Required blocks per page type
 
-**Service page**
+**Service page** (the template as of 2026-11-13 — every block below is rendered by
+`app/services/[service]/page.tsx` from `lib/service-depth.ts`, so a service missing one is a
+typecheck failure)
 
-1. H1 = the service name.
+1. H1 = the service name, with the entity line and the trust row under it (`PageHeader trust`).
 2. Answer block (§5) — what this service is, in 40–60 words.
-3. What it involves, concretely: materials, substrate, surface prep, duration, what's included and
-   excluded, weather constraints.
-4. **Per-service** "when to call us" — not the shared four bullets currently hardcoded at
-   `app/services/[service]/page.tsx:32-37`.
-5. Process — may reuse `processSteps` but must add at least one service-specific step or caveat.
-6. Price range for this service, interpolated from `priceRows` — never restated as a literal.
-7. **Per-service FAQ**, 3–5 questions, feeding `FAQPage`.
-8. Related services chosen by relevance, plus links to 2–3 locations.
-9. CTA.
+3. **Quick facts** (`glance`) — four short question-and-answer rows directly under the answer block:
+   what the job includes, what it costs, how long it takes and what the warranty is, who does it
+   and where. One sentence each, self-contained. The cost row is the range from `priceRows` where
+   one is confirmed, and the cost model (`costNote`) where none is.
+4. What it involves, concretely: materials, substrate, surface prep, what's included and excluded.
+5. **Per-service** "when to call us".
+6. Price: the service's own rows in a `PriceTable` plus what moves the price inside the range —
+   only where a range is confirmed. Never restated as a literal.
+7. Duration and weather constraints.
+8. **Per-service work steps** (`workSteps`) — the work itself, in order. The shared `processSteps`
+   follow as the short commercial process; they are no longer the only process on the page.
+9. Failure modes, and when this service is the wrong answer.
+10. **Buyer's guide** (`buyerChecks`) — what to check with any contractor before ordering this
+    service. Advice, never a claim about us; nothing about licences or insurance while both are 🔶.
+11. **Per-service FAQ**, 3–5 questions, feeding `FAQPage`.
+12. Links: all seven sibling services (the relevance map sets the order), four cities — or, on the
+    core service page, all 23 grouped by sub-region — and the related guides.
+13. CTA.
 
 **Location page**
 
@@ -154,18 +165,26 @@ featured snippet lifts.
 **Free to state** (verified in the manifest or the code): the phone number, email, the eight services,
 the twenty-three cities, the service area "תל אביב והמרכז — עד רדיוס 50 ק״מ", the founding year **2014**
 and anything derived from it ("מאז 2014", "מעל עשור"), the diagnosis-first method as a described
-process, and "אחריות בכתב" as an unqualified statement that a written warranty is given.
+process, "אחריות בכתב" as an unqualified statement that a written warranty is given, and — since the
+owner confirmed them on **2026-11-13** — the four price ranges in `priceRows`, "קבלן רשום", "ביטוח צד ג׳",
+and a same-day visit for an active leak in the rainy season (worded exactly that narrowly).
+
+**How a confirmed price is stated.** Always as a range "להתרשמות", next to the sentence that the
+binding price is given in writing after a visit. Always **read from `priceRows`** — through
+`PriceTable`, `priceSentence()`, `pricePhrase()` or a guide's `prices` block — and never typed into a
+page, a guide or `lib/service-depth.ts`. In running text a range reads "בין 40 ל-60 ₪ למ״ר"; the
+dashed form "40–60" belongs only inside the table's LTR cell.
 
 **Gated on [business-facts.md](business-facts.md)** — mark `// 🔶 confirm` and never state as fact
 until confirmed:
 
-- **Any warranty duration**, including the "עד 10 שנים" in `trustStats`
-- Every number in `priceRows` — all four are 🔶 today
+- **Any warranty duration.** The owner decided on 2026-11-13 that the site states none
+- A price for any service without a row in `priceRows`, and whether the diagnosis fee is credited
 - "מאות גגות" or any volume claim
 - Any rating, review count, or customer quote
-- Licences, insurance, certifications, קבלן רשום status, association membership
+- The contractor registration number, other licences, certifications, association membership
 - Any named person
-- Business hours and winter-emergency response times
+- Business hours, and any response time other than the confirmed same-day winter visit
 - Superlatives: "המובילים", "הטובים ביותר", "מספר 1"
 
 **Never permitted:** an invented customer name or quote; a rating without a public source; a

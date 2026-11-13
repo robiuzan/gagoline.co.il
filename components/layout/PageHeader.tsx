@@ -2,6 +2,7 @@ import Link from "next/link";
 import { breadcrumbJsonLd, jsonLdScript } from "@ishub/site-kit/seo";
 import { manifest } from "@/lib/site-config";
 import { Container } from "@/components/ui/Container";
+import { TrustBadges } from "@/components/marketing/TrustBadges";
 
 export interface Crumb {
   label: string;
@@ -18,8 +19,31 @@ export interface Crumb {
  *
  * The trailing crumb deliberately has no `href` (it is the current page), and the kit's builder
  * omits `item` for it rather than throwing — see the note on `breadcrumbJsonLd`.
+ *
+ * `trust` adds the entity line and the trust row under the band. It is opt-in, for the core
+ * commercial pages only (services, cities, both hubs, pricing): on a legal page or an article it
+ * would be noise.
  */
 export function PageHeader({
+  title,
+  subtitle,
+  crumbs,
+  trust = false,
+}: {
+  title: string;
+  subtitle?: string;
+  crumbs?: Crumb[];
+  trust?: boolean;
+}) {
+  return (
+    <>
+      <PageHeaderBand title={title} subtitle={subtitle} crumbs={crumbs} />
+      {trust && <TrustBadges />}
+    </>
+  );
+}
+
+function PageHeaderBand({
   title,
   subtitle,
   crumbs,

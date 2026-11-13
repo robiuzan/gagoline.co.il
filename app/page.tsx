@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { manifest } from "@/lib/site-config";
-import { faqs, homeAnswer } from "@/lib/content";
+import { faqs, homeAnswers } from "@/lib/content";
 import { stripFor } from "@/lib/images";
 import { webSiteJsonLd, faqJsonLd, jsonLdScript } from "@ishub/site-kit/seo";
 import { Container } from "@/components/ui/Container";
@@ -54,26 +54,31 @@ export default function HomePage() {
       <TrustBar />
 
       {/*
-       * Answer block (backlog §6.2). 44 of 53 routes already opened with a question-form H2 and a
+       * Answer blocks (backlog §6.2). 44 of 53 routes already opened with a question-form H2 and a
        * self-contained answer; the homepage was one of the nine that did not — and it is the page
-       * most likely to be retrieved for the head term. Placed directly under the trust bar so it
-       * is the first prose an extractor meets.
+       * most likely to be retrieved for the head term. Placed directly under the trust bar so they
+       * are the first prose an extractor meets.
+       *
+       * Two since 2026-11-13: what the service includes, costs and takes (with the confirmed
+       * ranges), then how to choose a contractor. See `homeAnswers` in lib/content.ts.
        */}
       <section className="bg-white pt-12 sm:pt-16">
         <Container>
-          <div className="mx-auto max-w-3xl">
-            <h2 className="font-heading text-xl font-bold text-primary">
-              {homeAnswer.q}
-            </h2>
-            <p className="mt-3 text-lg leading-relaxed text-gray-700">{homeAnswer.a}</p>
+          <div className="mx-auto max-w-3xl space-y-8">
+            {homeAnswers.map((block) => (
+              <div key={block.q}>
+                <h2 className="font-heading text-xl font-bold text-primary">{block.q}</h2>
+                <p className="mt-3 text-lg leading-relaxed text-gray-700">{block.a}</p>
+              </div>
+            ))}
           </div>
         </Container>
       </section>
 
-      {/* The updates strip (fleet live-kit): after the answer block, never between it and the trust bar. */}
+      {/* The updates strip (fleet live-kit): after the answer blocks, never between them and the trust bar. */}
       <LiveUpdates />
 
-      <ServicesGrid />
+      <ServicesGrid variant="cluster" />
       <WhyUs />
       <TeamTeaser priority={!stripShown} />
       <Process />

@@ -1,9 +1,10 @@
-import Link from "next/link";
 import { Info, TriangleAlert } from "lucide-react";
 import type { Block } from "@/content/articles/types";
 import { Prose } from "@/components/ui/Prose";
 import { Button } from "@/components/ui/Button";
 import { Figure } from "@/components/ui/Figure";
+import { PriceTable } from "@/components/ui/PriceTable";
+import { priceNoteFor, pricePhrase, priceRows } from "@/lib/content";
 import { imageFor, type PlacedImage } from "@/lib/images";
 import { telHref, whatsappHref, siteConfig } from "@/lib/site-config";
 
@@ -164,6 +165,22 @@ function BlockView({
           </div>
         </div>
       );
+
+    case "prices": {
+      const wanted = block.slugs;
+      const rows = wanted ? priceRows.filter((r) => wanted.includes(r.slug)) : priceRows;
+      // The ranges as one sentence too, from the same rows: an answer engine lifts prose more
+      // readily than a table cell, and the sentence keeps its numbers in reading order.
+      return (
+        <div className="mt-4">
+          <p className="leading-relaxed text-gray-700">
+            {rows.map((r) => `${r.service}: ${pricePhrase(r)}`).join("; ")}.
+          </p>
+          <PriceTable rows={rows} className="mt-4" />
+          <p className="mt-2 text-sm text-gray-600">{priceNoteFor(rows)}</p>
+        </div>
+      );
+    }
 
     case "figure":
       return image ? <Figure image={image} priority={priority} className="mt-8" /> : null;

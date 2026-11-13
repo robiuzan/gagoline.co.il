@@ -11,11 +11,15 @@ import type { Article } from "./types";
  * apply to every roof equally. This article answers the question a person actually asks after
  * receiving two very different quotes, and hands off to `/pricing/` for the commercial step.
  *
- * NO PRICES, ANYWHERE. All four ₪/m² ranges in lib/content.ts are unconfirmed
- * (docs/business-facts.md §D), so every cost statement here is RELATIVE — "מייקר", "מוזיל",
- * "הזול מבין השלושה". That is trade-general and stays true whatever the eventual numbers are. It
- * is the same discipline tarring-vs-bituminous-sheets.ts uses, and the reason that article could
- * ship a comparison table at all. No multipliers either: "כפליים" would be a number in disguise.
+ * PRICES ONLY THROUGH THE `prices` BLOCK. Until 2026-11-13 all four ranges in lib/content.ts were
+ * unconfirmed and this guide carried no number. The owner confirmed them on 2026-11-13
+ * (docs/business-facts.md §D), so the guide now shows the two method rows — bituminous-sheets and
+ * roof-tarring, the same pair `priceRefs` gives roof-sealing — through ONE `{ kind: "prices" }`
+ * block, rendered from `priceRows`. No number is ever typed in this file. Every other cost
+ * statement stays RELATIVE — "מייקר", "מוזיל" — which is trade-general and stays true if a range is
+ * corrected. No multipliers either: "כפליים" would be a number in disguise. The leak-detection row
+ * is left out on purpose: the guide keeps sending the reader to a quoting visit, and showing the
+ * diagnosis-visit price beside it would imply that visit is the paid one, which is not confirmed.
  *
  * Also absent: warranty duration, job volumes, response times. All 🔶.
  *
@@ -24,6 +28,11 @@ import type { Article } from "./types";
  * index puts this at 6, matching the other seven articles. The two cities (bnei-brak, rehovot) are
  * ones NO existing article uses, and bituminous-sheets/balcony-sealing are the least-linked relevant
  * services — the mesh spreads instead of piling onto roof-sealing again.
+ *
+ * In-copy links (2026-11-13), one per target: /pricing/, the three relatedServices, /areas/bnei-brak/
+ * (dense roofs loaded with heaters and AC units — edge details), /areas/rehovot/ (the old/new seam
+ * in extended houses), and /blog/tarring-vs-bituminous-sheets/ where the method question continues.
+ * What each city sentence says is taken from that city's entry in lib/city-depth.ts.
  */
 export const article: Article = {
   slug: "roof-sealing-cost-by-roof-type",
@@ -31,7 +40,7 @@ export const article: Article = {
   description:
     "מה באמת מרכיב את מחיר איטום הגג — ולמה סוג הגג, כמות פרטי הקצה ומצב המשטח משנים את ההצעה הרבה יותר משטח הגג. פירוט לפי גג בטון, גג מרוצף, רעפים ואיסכורית.",
   datePublished: "2026-09-16",
-  dateModified: "2026-10-28",
+  dateModified: "2026-11-13",
   relatedServices: ["roof-sealing", "bituminous-sheets", "balcony-sealing"],
   relatedCities: ["bnei-brak", "rehovot"],
   blocks: [
@@ -58,7 +67,7 @@ export const article: Article = {
       parts: [
         "זו גם הסיבה שהשוואה בין שתי הצעות לפי מחיר למ״ר בלבד כמעט תמיד מטעה. הצעה זולה יותר למ״ר יכולה להיות יקרה יותר בסך הכול, אם היא מתמחרת רק את פריסת החומר ומשאירה את ההכנה כ״תוספת לפי ממצאים״. ",
         {
-          text: "טווחי המחירים שלנו",
+          text: "טווחי המחיר שלנו",
           href: "/pricing/",
         },
         " מפרטים מה נכלל, בדיוק כדי שההשוואה תהיה אפשרית.",
@@ -125,6 +134,17 @@ export const article: Article = {
       ],
     },
     {
+      kind: "rich",
+      parts: [
+        "חלקם של פרטי הקצה במחיר בולט במיוחד בבנייני מגורים צפופים. שם הגג כמעט אף פעם אינו שטח פנוי: הוא מחזיק דודי שמש, קולטים ויחידות מיזוג לדירות רבות, וכל עיגון וכל מעבר צנרת הם עוד פרט קצה. לכן ",
+        {
+          text: "איטום גגות בבני ברק",
+          href: "/areas/bnei-brak/",
+        },
+        ", עיר של בנייני מגורים רבי-קומות וצפופים, הוא קודם כול עבודה על פרטי קצה ורק אחר כך על שטח.",
+      ],
+    },
+    {
       kind: "heading",
       level: 2,
       text: "אילו הפתעות מתגלות רק אחרי שפותחים את הגג?",
@@ -144,9 +164,33 @@ export const article: Article = {
       ],
     },
     {
+      kind: "rich",
+      parts: [
+        "בבתים צמודי קרקע שהורחבו יש גורם נוסף שקל לפספס: התפר בין המבנה הישן לתוספת. שני החלקים מתרחבים ומתכווצים בקצב שונה, החיבור ביניהם נפתח עם השנים, ומים נכנסים דרכו גם כשהמשטח עצמו תקין. זה נושא מרכזי ב",
+        {
+          text: "איטום גגות ברחובות",
+          href: "/areas/rehovot/",
+        },
+        ", שבשכונות הוותיקות שלה בתים רבים עברו תוספת חדר, סגירת מרפסת או הוספת קומה. תפר כזה דורש שכבה גמישה שמגשרת על התנועה, ולכן הוא צריך להופיע בהצעה כסעיף בפני עצמו.",
+      ],
+    },
+    {
       kind: "callout",
       tone: "warn",
       text: "מחיר סופי שנמסר בטלפון, בלי שאף אחד ראה את הגג, הוא ניחוש. לפעמים הוא ניחוש נדיב שמתעדכן כלפי מעלה באמצע העבודה, ולפעמים הוא מחיר אמיתי שהושג בוויתור על ההכנה. בשני המקרים הלקוח מגלה את זה מאוחר.",
+    },
+    {
+      kind: "heading",
+      level: 2,
+      text: "מתי תיקון נקודתי באמת חוסך כסף?",
+    },
+    {
+      kind: "paragraph",
+      text: "כשמקור הנזילה ממוקד — פתח ניקוז, צווארון סביב צנרת, חפיפה שנפתחה — ושאר השכבה עדיין שלמה וצמודה למשטח. מה שמכריע הוא מצב השכבה שמסביב לנזילה, לא גודל הכתם בתקרה. כשהשכבה כולה התייבשה, נסדקה או התנפחה, טלאי סוגר נקודה אחת והמים מוצאים את הסדק הבא.",
+    },
+    {
+      kind: "paragraph",
+      text: "מבחינת מחיר, תיקון נקודתי שנכשל הוא האפשרות היקרה מכולן: משלמים עליו, ואחר כך משלמים גם על האיטום המלא שהיה נדרש מלכתחילה. לכן אנחנו מתחילים באיתור מקור הנזילה ובבדיקת השכבה שסביבו, וממליצים על תיקון ממוקד רק כשהשכבה מאפשרת אותו.",
     },
     {
       kind: "heading",
@@ -179,6 +223,23 @@ export const article: Article = {
         },
         " השאלה המכריעה היא בכלל אחרת — האם צריך להרים את הריצוף, וזו לבדה משנה את ההצעה יותר מכל בחירת חומר.",
       ],
+    },
+    { kind: "heading", level: 2, text: "כמה עולה איטום גג לפי שיטה?" },
+    {
+      kind: "rich",
+      parts: [
+        "זיפות עולה פחות למ״ר מיריעות ביטומניות, ושתי השיטות מתומחרות לפי שטח. מתי מתאימה כל שיטה, ומה ההבדל בעמידות ובהכנה, מפורט ב",
+        {
+          text: "מדריך ההשוואה בין זיפות ליריעות ביטומניות",
+          href: "/blog/tarring-vs-bituminous-sheets/",
+        },
+        ". אלה טווחי המחיר שלנו לשתי השיטות נכון להיום:",
+      ],
+    },
+    { kind: "prices", slugs: ["bituminous-sheets", "roof-tarring"] },
+    {
+      kind: "paragraph",
+      text: "גם הטווחים האלה מחושבים למ״ר, כלומר לפי שטח. בתוך הטווח, המחיר תלוי בעיקר בכמות פרטי הקצה ובמצב המשטח; הסרת שכבות ישנות, כשנדרשת, היא עבודה בפני עצמה שמוערכת בביקור. לכן שני גגות באותו גודל יכולים ליפול בשני הקצוות של אותו טווח — או בשני טווחים שונים, כשכל אחד מהם צריך שיטה אחרת.",
     },
     {
       kind: "heading",
@@ -214,6 +275,14 @@ export const article: Article = {
         {
           q: "מה ההבדל בין הצעה זולה להצעה שמוותרת על ההכנה?",
           a: "בהצעה זולה ולגיטימית ההפרש נובע משיטה פשוטה יותר שמתאימה לגג הזה. בהצעה שמוותרת על ההכנה ההפרש נובע מדילוג על ניקוי, תיקון משטח או טיפול בפרטי קצה. ההבדל לא נראה ביום הראשון, והוא זה שמכריע אם האיטום יחזיק.",
+        },
+        {
+          q: "צריך לפנות את הגג לפני האיטום?",
+          a: "כן. כל מה שאינו מחובר לגג — עציצים, רהיטים, ציוד ישן וגרוטאות — צריך לפנות לפני תחילת העבודה, כי האיטום נפרס על משטח רציף ונקי. גג פנוי מקצר את ההכנה ולכן גם מוזיל אותה. מתקנים קבועים, כמו דודי שמש ומזגנים, הם עניין נפרד: אם צריך להזיז אותם, מסכמים זאת מראש בהצעה.",
+        },
+        {
+          q: "אפשר לאטום בלי להזיז דודי שמש, קולטים ומזגנים?",
+          a: "לפעמים. זה תלוי באופן שבו המתקן יושב על הגג: כשהוא עומד על רגליים ויש גישה למשטח שמתחתיו, אפשר לאטום סביב כל רגל בלי להזיז אותו. כשהוא מונח צמוד למשטח, השכבה שמתחתיו נשארת ישנה כל עוד לא מרימים אותו. ודאו שההצעה מפרטת מה מזיזים, מי מזיז ומי מחזיר — זה סעיף שמשנה את המחיר.",
         },
       ],
     },

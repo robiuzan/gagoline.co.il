@@ -155,24 +155,14 @@ curl -sSI https://gagoline.co.il/ | grep -iE 'strict-transport|content-security|
 
 ---
 
-## Step 3 — Redirect www → apex
+## Step 3 — One public copy of the site
 
-### What's happening now
+### `www` → apex: done
 
-`https://www.gagoline.co.il/` returns **HTTP 200 with the full site**, not a redirect. Two hostnames
-serve identical content.
-
-**This is mitigated, not broken:** every page's canonical points at the apex and the sitemap contains
-no `www` URLs, so search engines will consolidate onto `https://gagoline.co.il/`. It costs some crawl
-budget and leaves two live copies of the site.
-
-### What to do
-
-Zone → **Rules** → **Redirect Rules** → there is usually a _"Redirect from WWW to Root"_ template.
-Create it as a **301**. Don't hand-roll a Page Rule; the template handles the path and query string
-correctly.
-
-### Verify
+**Verified live 2026-11-13:** `https://www.gagoline.co.il/` answers **301** to
+`https://gagoline.co.il/`, deep paths keep their path, and `http://` redirects too. On 2026-08-16 it
+answered 200 with the full site; the owner added the redirect rule in between. Nothing to do, but
+re-check after any zone change:
 
 ```bash
 curl -sS -o /dev/null -w "%{http_code} -> %{redirect_url}\n" https://www.gagoline.co.il/
@@ -180,16 +170,41 @@ curl -sS -o /dev/null -w "%{http_code} -> %{redirect_url}\n" https://www.gagolin
 
 Expect `301 -> https://gagoline.co.il/`.
 
+### `gagoline.pages.dev`: still a second copy — fixed in the repo, live with the next deploy
+
+**Measured live 2026-11-13:** `https://gagoline.pages.dev/` answers **200 with the full site and no
+`X-Robots-Tag`**. Every page's canonical points at the apex, which asks a crawler to prefer
+`gagoline.co.il` but does not stop the copy being crawled or clustered — and Google's selected
+canonical for `/` was a foreign domain on 2026-10-13 (backlog §1.1).
+
+`public/_headers` now ends with the rule Cloudflare documents for this case:
+
+```
+https://gagoline.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.gagoline.pages.dev/*
+  X-Robots-Tag: noindex
+```
+
+The match is on the hostname, so `gagoline.co.il` never receives the header. It is a repo change,
+not a zone change — it ships with the next deploy. Verify then:
+
+```bash
+curl -sI https://gagoline.pages.dev/ | grep -i x-robots-tag     # expect: noindex
+curl -sI https://gagoline.co.il/     | grep -i x-robots-tag     # expect: nothing
+```
+
 ---
 
 ## Leave these alone
 
-| Setting                               | Current                                                | Why                                                                                                                                                                                                                                                                                                                                                                    |
-| ------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Scrape Shield → Email Obfuscation** | on, and **worked around**                              | The live HTML carries a raw `mailto:info@gagoline.co.il` because `components/ui/EmailAddress.tsx` emits `<!--email_off-->` markers. Turning the feature off would also work — but **don't remove the component**, and re-check the live `mailto:` after any zone change (commit `ac48484`)                                                                             |
-| **Speed → Rocket Loader**             | leave **off**                                          | Rocket Loader defers scripts and is a classic cause of GTM firing late or not at all. This site's entire conversion measurement depends on GTM click triggers                                                                                                                                                                                                          |
-| **Auto Minify**                       | n/a                                                    | Deprecated by Cloudflare and unnecessary — Next already minifies                                                                                                                                                                                                                                                                                                       |
-| **Caching level / Cache Rules**       | zone default; HTML measured `cf-cache-status: DYNAMIC` | HTML cache-control is now set by **`public/_headers`** (`public, max-age=0, s-maxage=3600, must-revalidate`), not by the zone — leave the zone rules alone so the repo stays the single knob. Don't add a zone Cache Rule that caches HTML with a long browser TTL: a Pages deploy publishes atomically at the edge, but a browser holding a stale page still hides it |
+| Setting                               | Current                                                | Why                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Scrape Shield → Email Obfuscation** | on, and **worked around**                              | The live HTML carries a raw `mailto:info@gagoline.co.il` because `components/ui/EmailAddress.tsx` emits `<!--email_off-->` markers. Turning the feature off would also work — but **don't remove the component**, and re-check the live `mailto:` after any zone change (commit `ac48484`)                                                                                                                             |
+| **Speed → Rocket Loader**             | leave **off**                                          | Rocket Loader defers scripts and is a classic cause of GTM firing late or not at all. This site's entire conversion measurement depends on GTM click triggers                                                                                                                                                                                                                                                          |
+| **Auto Minify**                       | n/a                                                    | Deprecated by Cloudflare and unnecessary — Next already minifies                                                                                                                                                                                                                                                                                                                                                       |
+| **Caching level / Cache Rules**       | zone default; HTML measured `cf-cache-status: DYNAMIC` | HTML is served with the Pages default `public, max-age=0, must-revalidate` (measured live 2026-11-13). `public/_headers` sets **no** Cache-Control on HTML, on purpose — its own comment records why the earlier `s-maxage` rule was removed. Don't add a zone Cache Rule that caches HTML with a long browser TTL: a Pages deploy publishes atomically at the edge, but a browser holding a stale page still hides it |
 
 ---
 

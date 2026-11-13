@@ -24,6 +24,13 @@ export type Block =
   | { kind: "callout"; tone: "note" | "warn"; text: string }
   | { kind: "cta"; text: string }
   /**
+   * The owner-confirmed price ranges, rendered from `priceRows` in lib/content.ts (the same table
+   * the price page shows). A guide never types a price: this block is the only way one appears in
+   * an article, so a corrected number changes here too. `slugs` picks the rows, in table order;
+   * all four when omitted.
+   */
+  | { kind: "prices"; slugs?: readonly ServiceSlug[] }
+  /**
    * A content image from content/images/manifest.json at this guide's `mid` or `end` slot
    * (lib/images.ts `imageFor(route, slot)`). Renders nothing while no approved entry is placed
    * there, so a guide reads exactly as before until its image is installed. The pixels and the

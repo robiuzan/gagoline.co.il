@@ -4,9 +4,9 @@ import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import { faqJsonLd, jsonLdScript } from "@ishub/site-kit/seo";
 import { articleJsonLd } from "@/lib/article-jsonld";
-import { articles, getArticle } from "@/content/articles";
+import { articles, getArticle, relatedGuides } from "@/content/articles";
 import { manifest, cities } from "@/lib/site-config";
-import { serviceCards } from "@/lib/content";
+import { articleTemplate, serviceCards } from "@/lib/content";
 import { imageFor } from "@/lib/images";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/ui/Section";
@@ -44,6 +44,17 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
   const relatedCities = (a.relatedCities ?? [])
     .map((slug) => cities.find((c) => c.slug === slug))
     .filter((c): c is (typeof cities)[number] => Boolean(c));
+  // Guide → guide: the rest of this guide's topic cluster, then guides that share a service.
+  // Until 2026-11-13 no guide linked another guide at all.
+  const moreGuides = relatedGuides(a.slug);
+  // Every internal target the guide's own text links to (its `rich` blocks).
+  const linkedInCopy = new Set(
+    a.blocks.flatMap((b) =>
+      b.kind === "rich"
+        ? b.parts.flatMap((part) => (typeof part === "string" ? [] : [part.href]))
+        : [],
+    ),
+  );
 
   // FAQPage is derived from the article's own faq blocks — the same array ArticleBody renders, so
   // the markup cannot describe questions the page does not show.
@@ -92,7 +103,33 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
 
           <ArticleBody blocks={a.blocks} route={route} />
 
-          <div className="mt-14 border-t border-gray-100 pt-8">
+          {moreGuides.length > 0 && (
+            <div className="mt-14 border-t border-gray-100 pt-8">
+              <h2 className="font-heading text-lg font-bold text-primary">
+                {articleTemplate.moreGuidesTitle}
+              </h2>
+              <ul className="mt-4 space-y-3">
+                {moreGuides.map((g) => (
+                  <li key={g.slug}>
+                    <Link
+                      href={`/blog/${g.slug}/`}
+                      className="group flex items-start justify-between gap-3 rounded-xl border border-gray-100 bg-white px-4 py-3 hover:border-secondary"
+                    >
+                      <span className="text-sm font-medium text-gray-700 group-hover:text-secondary-600">
+                        {g.title}
+                      </span>
+                      <ChevronLeft
+                        className="mt-0.5 h-4 w-4 shrink-0 text-gray-400 group-hover:text-secondary-600"
+                        aria-hidden
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div className="mt-10 border-t border-gray-100 pt-8">
             <h2 className="font-heading text-lg font-bold text-primary">
               שירותים קשורים
             </h2>
@@ -110,18 +147,30 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
               ))}
             </ul>
 
+            {/*
+             * A city is linked here only when the guide's own text does not link it already. Since
+             * 2026-11-13 every guide links its cities in copy, and this line would have linked each
+             * one a second time on the same page (docs/content-standards.md §9: one link per
+             * target). A guide that names a city only in `relatedCities` still gets its link here,
+             * so the city page's edge to the guide is never one-way.
+             */}
             {relatedCities.length > 0 && (
               <p className="mt-5 text-sm text-gray-600">
                 נותנים שירות ב
                 {relatedCities.map((c, i) => (
                   <span key={c.slug}>
-                    {i > 0 && ", "}
-                    <Link
-                      href={`/areas/${c.slug}/`}
-                      className="font-medium text-secondary-600 underline underline-offset-2"
-                    >
-                      {c.name}
-                    </Link>
+                    {/* "בחולון, בבת ים" — every city keeps its ב, not only the first. */}
+                    {i > 0 && ", ב"}
+                    {linkedInCopy.has(`/areas/${c.slug}/`) ? (
+                      c.name
+                    ) : (
+                      <Link
+                        href={`/areas/${c.slug}/`}
+                        className="font-medium text-secondary-600 underline underline-offset-2"
+                      >
+                        {c.name}
+                      </Link>
+                    )}
                   </span>
                 ))}{" "}
                 ובכל אזור המרכז.

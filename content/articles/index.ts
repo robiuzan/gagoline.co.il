@@ -35,6 +35,109 @@ export function getArticle(slug: string): Article | undefined {
 }
 
 /**
+ * Topic clusters — the map of the knowledge hub (added 2026-11-13).
+ *
+ * `/blog/` was a flat, newest-first list and no guide linked another guide, so the hub read as
+ * eight unrelated posts. The clusters say what the hub covers: how to find where the water comes
+ * from, which method suits which roof, what the work costs, and what to do in which season. They
+ * drive two things: the grouping of the `/blog/` index, and the "more on this" links between
+ * guides — the guide↔guide edge that did not exist.
+ *
+ * Declared HERE rather than as a field on each article, so regrouping the hub is one edit and a
+ * guide's own file stays about its content. The price is that a new guide could be registered
+ * above and forgotten here — so the check below makes that a build failure, not a silent omission.
+ *
+ * `slugs` is display order within the cluster.
+ */
+export const clusters: readonly {
+  id: string;
+  title: string;
+  slugs: readonly string[];
+}[] = [
+  {
+    id: "diagnosis",
+    title: "סימנים ואבחון — מאיפה המים באמת מגיעים",
+    slugs: ["find-roof-leak-source", "damp-wall-or-roof", "why-roof-sealing-failed"],
+  },
+  {
+    id: "methods",
+    title: "שיטות וחומרים — מה מתאים לאיזה גג",
+    slugs: [
+      "tarring-vs-bituminous-sheets",
+      "seal-tiled-roof-without-lifting",
+      "how-long-roof-sealing-lasts",
+    ],
+  },
+  {
+    id: "cost",
+    title: "מחיר והצעות מחיר",
+    slugs: ["roof-sealing-cost-by-roof-type"],
+  },
+  {
+    id: "season",
+    title: "עונות ותחזוקה",
+    slugs: ["roof-sealing-before-winter"],
+  },
+];
+
+// Every registered guide sits in exactly one cluster, and every cluster slug is a real guide.
+// Evaluated when the module loads, i.e. during `next build` — the same place lib/images.ts
+// validates the manifest.
+{
+  const clustered = clusters.flatMap((c) => c.slugs);
+  const problems = [
+    ...articles
+      .filter((a) => clustered.filter((s) => s === a.slug).length !== 1)
+      .map((a) => `"${a.slug}" must appear in exactly one cluster`),
+    ...clustered
+      .filter((s) => !articles.some((a) => a.slug === s))
+      .map((s) => `cluster slug "${s}" is not a registered guide`),
+  ];
+  if (problems.length) {
+    throw new Error(`content/articles/index.ts — clusters: ${problems.join("; ")}`);
+  }
+}
+
+/** The clusters with their guides resolved, in display order — what `/blog/` renders. */
+export function clusteredArticles(): readonly {
+  id: string;
+  title: string;
+  articles: readonly Article[];
+}[] {
+  return clusters.map((c) => ({
+    id: c.id,
+    title: c.title,
+    articles: c.slugs.flatMap((slug) => {
+      const a = getArticle(slug);
+      return a ? [a] : [];
+    }),
+  }));
+}
+
+/**
+ * Up to `max` other guides to read next: the rest of this guide's cluster first, then guides that
+ * share a related service, in registry order. Never the guide itself.
+ */
+export function relatedGuides(slug: string, max = 3): readonly Article[] {
+  const self = getArticle(slug);
+  if (!self) return [];
+  const cluster = clusters.find((c) => c.slugs.includes(slug));
+  const sameCluster = (cluster?.slugs ?? [])
+    .filter((s) => s !== slug)
+    .flatMap((s) => {
+      const a = getArticle(s);
+      return a ? [a] : [];
+    });
+  const byService = articles.filter(
+    (a) =>
+      a.slug !== slug &&
+      !sameCluster.includes(a) &&
+      a.relatedServices.some((s) => self.relatedServices.includes(s)),
+  );
+  return [...sameCluster, ...byService].slice(0, max);
+}
+
+/**
  * Reverse indexes — the edge that keeps a new article from shipping as a near-orphan.
  *
  * The first attempt at this wave linked articles ONLY from the /blog/ index, which put all seven at

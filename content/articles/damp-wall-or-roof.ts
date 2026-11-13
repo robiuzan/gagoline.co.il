@@ -5,6 +5,13 @@ import type { Article } from "./types";
  * and answers a question that sends people to the wrong tradesperson more than any other. Someone
  * with rising damp in a ground-floor wall who calls a roofer has wasted everyone's time; this page
  * sorts that out before the call.
+ *
+ * PRICES: none. Since 2026-11-13 a guide may show the owner-confirmed ranges, but only through a
+ * `prices` block and only when it is about cost or compares methods; this one is a diagnosis guide.
+ *
+ * The city paragraph describes "givatayim" (slopes, exposed side walls above a neighbour's roof) and
+ * "netanya" (coastal towers, wind-driven rain on walls and joints) in the same terms as
+ * lib/city-depth.ts. If either entry changes, re-read that paragraph against it.
  */
 export const article: Article = {
   slug: "damp-wall-or-roof",
@@ -12,7 +19,7 @@ export const article: Article = {
   description:
     "איך מבדילים בין רטיבות שמקורה בגג, בקיר חיצוני, בצנרת או בעליית מים מהקרקע — לפי מיקום הכתם, העיתוי והצורה שלו.",
   datePublished: "2026-08-24",
-  dateModified: "2026-10-28",
+  dateModified: "2026-11-13",
   relatedServices: ["exterior-wall-sealing", "basement-sealing", "leak-detection"],
   relatedCities: ["givatayim", "netanya"],
   blocks: [
@@ -71,6 +78,24 @@ export const article: Article = {
       tone: "note",
       text: "הבדיקה הכי שימושית שאתם יכולים לעשות בעצמכם היא לרשום את התאריך, השעה ותנאי מזג האוויר בכל פעם שהכתם מופיע או מחמיר. שלושה או ארבעה תיעודים כאלה שווים יותר מכל תיאור בטלפון.",
     },
+    { kind: "heading", level: 2, text: "ומתי זה באמת הגג?" },
+    {
+      kind: "paragraph",
+      text: "כשהכתם מתחיל בחלק העליון של הקיר, בחיבור לתקרה, ורק בקומה העליונה. הוא מופיע בכל גשם משמעותי, גם בלי רוח, ולעיתים גם שעות אחרי שהגשם נפסק. המים נכנסים בדרך כלל דרך פרט קצה — סיום שכבת האיטום על המעקה, מפגש הגג עם קיר גבוה יותר או נקז שצמוד לקיר — ויורדים לאורך הקיר מבפנים. לכן זה נראה כמו בעיית קיר, אף שהמקור נמצא מעל התקרה.",
+    },
+    {
+      kind: "rich",
+      parts: [
+        "גם כשהסימנים מצביעים על הגג, לא אוטמים לפי הכתם. השלב הבא הוא ",
+        { text: "איתור מקור הנזילה בבדיקת הצפה", href: "/services/leak-detection/" },
+        ": קודם בודקים בעין את פרטי הקצה והניקוז בגג שמעל הקיר, ורק אם הם לא מסבירים את הכתם מבודדים אזור, מציפים אותו בשליטה וממתינים פרק זמן מוגדר לפני שעוברים לאזור הבא. את סדר הבדיקה בגג עצמו — מה בודקים ראשון ולמה — פירטנו במדריך ",
+        {
+          text: "איך מאתרים את מקור הנזילה בגג",
+          href: "/blog/find-roof-leak-source/",
+        },
+        ".",
+      ],
+    },
     { kind: "heading", level: 2, text: "איך נראית רטיבות שעולה מהקרקע?" },
     {
       kind: "paragraph",
@@ -79,9 +104,9 @@ export const article: Article = {
     {
       kind: "rich",
       parts: [
-        "החתימה השנייה היא חוסר הקשר לגשם: הרטיבות קיימת גם באוגוסט. במקרים כאלה שום עבודה בגג לא תעזור, והפתרון הוא ",
-        { text: "איטום תת-קרקעי", href: "/services/basement-sealing/" },
-        " או טיפול בקיר מבפנים. זו הסיבה השכיחה ביותר לביקור מיותר של קבלן איטום גגות.",
+        "החתימה השנייה היא חוסר הקשר לגשם: הרטיבות קיימת גם באוגוסט. במקרים כאלה שום עבודה בגג לא תעזור, והפתרון הוא טיפול בקיר שנוגע בקרקע, כמו ב",
+        { text: "איטום מרתף ואיטום שלילי", href: "/services/basement-sealing/" },
+        ": איטום מבחוץ כשאפשר לחשוף את הקיר, ואיטום שלילי — מצד הפנים — כשאי אפשר. זו הסיבה השכיחה ביותר לביקור מיותר של קבלן איטום גגות.",
       ],
     },
     { kind: "heading", level: 2, text: "מתי זה הקיר החיצוני?" },
@@ -89,8 +114,18 @@ export const article: Article = {
       kind: "rich",
       parts: [
         "כשהרטיבות קשורה לרוח. קיר חשוף למערב או קיר צד שעומד גבוה מעל גג שכן סופג גשם ישיר, ומים נכנסים דרך סדקים דקים, מישקים בין אלמנטים או פוגות שהתפוררו. ",
-        { text: "איטום קירות חיצוניים", href: "/services/exterior-wall-sealing/" },
+        { text: "איטום קירות חוץ וסדקים", href: "/services/exterior-wall-sealing/" },
         " מטפל בזה מבחוץ, ובבניינים גבוהים או במדרון זה נפוץ הרבה יותר משנדמה.",
+      ],
+    },
+    {
+      kind: "rich",
+      parts: [
+        "שתי דוגמאות מהמרכז, אחת לכל מצב. גבעתיים בנויה על גבעות, ובניינים שנבנו במדרון נפגשים לא פעם בגגות במפלסים שונים, כך שקיר הצד של בניין אחד נשאר חשוף מעל הגג של הבניין הסמוך. אם אתם מחפשים ",
+        { text: "איטום גגות בגבעתיים", href: "/areas/givatayim/" },
+        " בגלל כתם בקיר, כדאי לבדוק קודם את קיר הצד. בנתניה החשיפה מגיעה מהים: במגדלים לאורך קו החוף רוח ימית דוחפת גשם אופקית אל הקירות והמישקים, ולכן בדיקה לקראת ",
+        { text: "איטום גגות בנתניה", href: "/areas/netanya/" },
+        " צריכה לכלול גם את החזית ולא רק את הגג.",
       ],
     },
     {
@@ -142,7 +177,7 @@ export const article: Article = {
         },
         {
           q: "אפשר לאטום קיר מבפנים?",
-          a: "אפשר, אבל לרוב זה לא הפתרון הנכון. איטום פנימי חוסם את המים בתוך הקיר במקום למנוע את כניסתם, והלחות ממשיכה לפגוע בטיח ובבטון מבפנים — לעיתים היא פשוט מופיעה חצי מטר הלאה. הטיפול הנכון הוא כמעט תמיד מבחוץ.",
+          a: "אפשר, אבל לרוב זה לא הפתרון הנכון. איטום פנימי חוסם את המים בתוך הקיר במקום למנוע את כניסתם, והלחות ממשיכה לפגוע בטיח ובבטון מבפנים — לעיתים היא פשוט מופיעה חצי מטר הלאה. הטיפול הנכון הוא כמעט תמיד מבחוץ. היוצא מן הכלל הוא קיר שנוגע בקרקע ואי אפשר לחשוף אותו מבחוץ: שם מבצעים איטום שלילי, מצד הפנים, בחומרים ייעודיים שנקשרים לבטון.",
         },
         {
           q: "הרטיבות רק בדירה שלי בבניין. זה עדיין יכול להיות הגג?",

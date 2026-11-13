@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AlertTriangle, Check } from "lucide-react";
 import { faqJsonLd, jsonLdScript } from "@ishub/site-kit/seo";
-import { pricingContent } from "@/lib/content";
+import { manifest } from "@/lib/site-config";
+import { pricingContent, priceRows } from "@/lib/content";
 import { imageFor } from "@/lib/images";
+import { offerCatalogJsonLd } from "@/lib/offer-jsonld";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { Figure } from "@/components/ui/Figure";
@@ -19,21 +21,26 @@ export const metadata: Metadata = {
 };
 
 /**
- * NO Offer / PriceSpecification JSON-LD on this page, deliberately.
+ * Offer JSON-LD, since 2026-11-13.
  *
- * docs/schema-graph.md lists Offer as a target, but all four ranges in `priceRows` are unconfirmed
- * (docs/business-facts.md §D tags every one 🔶). Emitting machine-readable prices makes an
- * unverified number eligible for display in search results, which turns a copy problem into a
- * published commitment. FAQPage is fine — those answers are ours and contain no amounts.
+ * It was withheld on purpose while all four ranges in `priceRows` were unconfirmed
+ * (docs/business-facts.md §D): a machine-readable price is a published commitment, and the note
+ * that stood here read "Ship Offer the day §D is answered, not before." The owner confirmed the
+ * four ranges on 2026-11-13, so this is that day.
  *
- * Ship Offer the day §D is answered, not before.
+ * The catalog is built from the SAME rows the visible table renders (lib/offer-jsonld.ts), as
+ * ranges — `minPrice` / `maxPrice`, never a single `price` — so the markup cannot state a number
+ * the page does not show.
  */
-const jsonLd = faqJsonLd(pricingContent.faqs);
+const jsonLd = [
+  offerCatalogJsonLd(manifest, priceRows, "מחירון איטום גגות"),
+  faqJsonLd(pricingContent.faqs),
+];
 
 export default function PricingPage() {
   // `survey` (a tape measure on a roof, no readable digits) under the intro; `layers` (a cut edge
   // showing old coating layers) after the factors. The first one that renders is the priority
-  // image. Neither is a price fact — see the Offer note above for why that matters here.
+  // image. Neither is a price fact, and neither enters the Offer markup above.
   const survey = imageFor("/pricing/", "survey");
   const layers = imageFor("/pricing/", "layers");
 
@@ -47,6 +54,7 @@ export default function PricingPage() {
         title="מחירון איטום גגות"
         subtitle="טווחי מחיר להתרשמות. המחיר הסופי נקבע אחרי ביקור ואבחון בשטח — תמיד שקוף ומפורט מראש."
         crumbs={[{ label: "בית", href: "/" }, { label: "מחירון" }]}
+        trust
       />
 
       <Section tone="white">

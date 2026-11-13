@@ -26,15 +26,25 @@ the same commit.
 
 ## 2. Required edges
 
-| From                | To                                                                               |
-| ------------------- | -------------------------------------------------------------------------------- |
-| Footer (every page) | all 8 services · **all 23 cities** · both silo roots · all 3 legal pages         |
-| Header              | both silo roots, and — once the mega-menu ships — all 31 Tier-2 children         |
-| `/services/`        | its 8 children · `/areas/` · `/pricing/` · 2–3 contextual in-copy links          |
-| `/areas/`           | its 23 children, grouped by sub-region · `/services/`                            |
-| Each service page   | 4 related services **by adjacency map** · 4–6 cities · `/pricing/` · 2–3 in-copy |
-| Each city page      | all 8 services · 2–4 **nearby** cities (reciprocal) · `/areas/` · 2–3 in-copy    |
-| Every nested route  | `/` and its silo root via breadcrumb, mirrored in `BreadcrumbList`               |
+| From                      | To                                                                                                                            |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Footer (every page)       | all 8 services · **all 23 cities** · both silo roots · all 3 legal pages                                                      |
+| Header                    | both silo roots, and — once the mega-menu ships — all 31 Tier-2 children                                                      |
+| `/services/`              | its 8 children · `/areas/` · `/pricing/` · 2–3 contextual in-copy links                                                       |
+| `/areas/`                 | its 23 children, grouped by sub-region · `/services/`                                                                         |
+| `/services/roof-sealing/` | **the hub of the service silo:** all 7 sibling services · **all 23 cities**, grouped by sub-region · `/pricing/` · its guides |
+| Each other service page   | **all 7 sibling services**, the adjacency map setting the order · 4 cities (rotating) · `/areas/` · `/pricing/` · 2–3 in-copy |
+| Each city page            | all 8 services · 2–4 **nearby** cities (reciprocal) · **the rest of its sub-region** · `/areas/` · 2–3 in-copy                |
+| Each guide                | every related service **in copy** · 1–2 cities in copy · one other guide in copy · up to 3 guides in "מדריכים נוספים בנושא"   |
+| `/blog/`                  | every guide, grouped by topic cluster (`clusters` in `content/articles/index.ts`)                                             |
+| Every nested route        | `/` and its silo root via breadcrumb, mirrored in `BreadcrumbList`                                                            |
+
+**Changed 2026-11-13.** Until then a service page linked 4 of its 7 siblings and 4 of the 23 cities
+in its body, a city page linked 4 of its 22 siblings, no guide linked a city or another guide, and
+the only complete lists were in the footer. The core service page is now the hub the head term
+lands on. What did **not** change: the other seven service pages still link four cities, not 23 —
+7 × 23 service-in-city anchors would be the matrix [keyword-map.md](keyword-map.md) §6 forbids,
+written as links instead of pages.
 
 ---
 

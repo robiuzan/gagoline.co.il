@@ -117,10 +117,25 @@ export const cities = [
   { slug: "hod-hasharon", name: "הוד השרון", region: "sharon" },
   { slug: "netanya", name: "נתניה", region: "sharon" },
   { slug: "ganei-tikva", name: "גני תקווה", region: "gush-dan" },
-  { slug: "azor", name: "אזור", region: "gush-dan" },
-] as const satisfies readonly { slug: string; name: string; region: RegionId }[];
+  // "באזור" reads as "in the area", so link text uses the explicit form (see `inCity`).
+  { slug: "azor", name: "אזור", region: "gush-dan", inName: "ביישוב אזור" },
+] as const satisfies readonly {
+  slug: string;
+  name: string;
+  region: RegionId;
+  inName?: string;
+}[];
 
 export type CitySlug = (typeof cities)[number]["slug"];
+
+/**
+ * "In {city}" for link lists: `ב` + the name, unless the city carries its own form. Only אזור does
+ * — "איטום גגות באזור" is indistinguishable from "roof sealing in the area". The city's own H1 and
+ * title are a separate decision and keep the plain form.
+ */
+export function inCity(c: { name: string; inName?: string }): string {
+  return c.inName ?? `ב${c.name}`;
+}
 
 /** Cities of one sub-region, in array order. */
 export function citiesInRegion(id: RegionId) {

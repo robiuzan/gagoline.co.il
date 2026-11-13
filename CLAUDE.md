@@ -23,6 +23,12 @@
   and a WhatsApp action within reach; the mobile CTA bar is sticky.
 - **The season sells.** Demand spikes with the first rain. Content that must rank in November has to be
   published and crawled by September.
+- **Prices are confirmed (owner, 2026-11-13); the warranty length is not stated (owner, same day).**
+  The four ranges in `priceRows` (`lib/content.ts`) are the only prices the site may state, always
+  as ranges "להתרשמות", and always read from that table — see §5. "אחריות בכתב" stays unqualified.
+  Confirmed the same day and shown in the trust row: קבלן רשום (number not given), ביטוח צד ג׳, and a same-day
+  visit for an active leak in the rainy season — nothing wider
+  ([docs/business-facts.md](docs/business-facts.md) §D).
 
 > ℹ️ **Images are illustrations, never evidence (owner decision 2026-10-28).** Every content page
 > carries two or more images: AI renderings made through the Media Studio page-images toolkit (some
@@ -131,20 +137,23 @@ app/
   about/ contact/ pricing/ faq/ reviews/ gallery/ thank-you/
   privacy/ accessibility/ terms/
 components/
-  ui/          Button Container Section SectionHeading Reveal EmailAddress Prose Figure
-  layout/      Header Footer PageHeader MobileCtaBar
-  marketing/   Hero TrustBar FieldStrip ServicesGrid WhyUs TeamTeaser Process
+  ui/          Button Container Section SectionHeading Reveal EmailAddress Prose Figure PriceTable
+  layout/      Header Footer PageHeader (trust → the entity line + trust row) MobileCtaBar
+  marketing/   Hero TrustBar TrustBadges FieldStrip ServicesGrid WhyUs TeamTeaser Process
                PricingTeaser ServiceAreas Faq FinalCta
   forms/       LeadForm
   blog/        ArticleBody
 lib/
   site-config.ts   # ⭐ NAP, services[8], cities[23], telHref, whatsappHref
-  content.ts       # ⭐ all Hebrew copy, incl. imagesNote (the site-wide image disclosure)
-  service-depth.ts city-depth.ts article-jsonld.ts
+  content.ts       # ⭐ all Hebrew copy, incl. imagesNote (the site-wide image disclosure) and
+                   #    priceRows — the ONE source of every price (priceFor/priceSentence/pricePhrase)
+  service-depth.ts city-depth.ts article-jsonld.ts offer-jsonld.ts
   images.ts        # manifest validator + imagesFor/imageFor/stripFor/galleryServiceNames; honours IMAGES_DRAFT
   utils.ts         # cn()
 content/
-  articles/        # the 8 guides (typed blocks, incl. { kind: "figure" })
+  articles/        # the 8 guides (typed blocks, incl. { kind: "figure" } and { kind: "prices" });
+                   #   index.ts registers them and groups them into topic clusters
+  articles/pending/ # written, NOT published: no route until registered — each needs 2 approved images (§14)
   images/          # plan.json — authored slot plan · manifest.json — toolkit-written, never hand-edited
   live/            # live-surface registers (§13)
   revisions.ts     # per-section lastModified
@@ -191,6 +200,12 @@ lib/site-config.ts   manifest · siteConfig · services[8] · cities[23] · telH
         ▼
 app/**/page.tsx  →  components/**   (Figure · FieldStrip · TeamTeaser render every content image)
 ```
+
+**A price is never typed.** `priceRows` in `lib/content.ts` carries the four owner-confirmed ranges
+(2026-11-13), keyed by service slug. Everything that states a price reads it from there — the
+`PriceTable` component, `priceSentence()` and `pricePhrase()` for running text, the `prices` block
+in a guide, `llms.txt`, and the Offer JSON-LD (`lib/offer-jsonld.ts`). Correct a number in one row
+and it changes everywhere; type one into a page and it will drift.
 
 Rule of thumb: **identity and NAP go up the chain to the roster; wording goes in `lib/content.ts`;
 layout goes in components.** Copy never gets typed directly into JSX —
@@ -265,7 +280,10 @@ See the `hebrew-rtl` skill for the full rule set.
   `faqJsonLd`, `breadcrumbJsonLd`, `jsonLdScript`. Target graph:
   [docs/schema-graph.md](docs/schema-graph.md). Every emitted page carries JSON-LD (54/54 on the
   2026-10-18 export; `BreadcrumbList` on 52 — all but `/` and `/404/`). `Review`/`AggregateRating`
-  ship **only** when sourced, and no image ever enters the graph (§14).
+  ship **only** when sourced, and no image ever enters the graph (§14). `Offer` ships since
+  2026-11-13 — an `OfferCatalog` on `/pricing/` and an Offer on the four priced `Service` nodes —
+  built in `lib/offer-jsonld.ts` from `priceRows`, as `minPrice`/`maxPrice` ranges, never a single
+  `price`.
 - **Images (§14).** Exactly one `priority` image per page and it is the first content image in DOM
   order; everything else `loading="lazy" decoding="async"`. `width`/`height` mandatory and equal to
   the file's true pixels. Hebrew `alt` describing only what is in frame — 20–200 chars, no
@@ -339,7 +357,10 @@ Because Cloudflare proxies the zone, several things are true and easy to forget 
   `Referrer-Policy`, `Permissions-Policy`) with no `public/_headers` in the repo. Only CSP is missing.
   Find out whether they come from Pages defaults or a Transform Rule **before** adding `_headers`, or
   you will duplicate them.
-- **`www.gagoline.co.il` serves a full 200 copy** — both hostnames are bound to the same Pages project.
+- **`www.gagoline.co.il` now 301s to the apex** (verified live 2026-11-13; it served a full 200 copy
+  in August). **`gagoline.pages.dev` still serves a full 200 copy.** `public/_headers` ends with a
+  `noindex` rule for the `pages.dev` hostnames — check `curl -sI https://gagoline.pages.dev/` for
+  `X-Robots-Tag: noindex` after each deploy, and that `gagoline.co.il` does **not** carry it.
 - **Scrape Shield rewrites email addresses**, which is why `EmailAddress.tsx` exists (§2, rule 7).
 - **A deploy is not verified until the live site proves it.** Re-fetch and diff; the deployment URL
   updates before the custom domain does.

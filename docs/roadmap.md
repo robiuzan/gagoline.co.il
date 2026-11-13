@@ -226,3 +226,97 @@ A rule no script enforces is a suggestion. Each sprint adds its own ratchet:
 4. **Re-probe the edge after any Cloudflare change** — `npm run aeo:check`. The repo cannot see zone
    settings, and the last block went unnoticed for two weeks.
 5. **One sprint per deploy where possible.** `out.prev/` holds exactly one rollback.
+
+---
+
+## 5. The GEO pass of 2026-11-13
+
+A site-wide pass against a "generative-engine optimisation" framework: make the brand, the service
+and the area stand together in page text; put a short direct answer with price and duration at the
+top of every service page; show trust near the top; make the core service page a hub; add a
+buyer's guide and real work steps; grow the guide hub. Everything below was measured or researched
+that day. The research (five competitor sites, public price lists, the engines' own documentation)
+was read through Bing, Brave and a US search tool — **Google's own results could not be read**, so
+no claim here is about a Google ranking.
+
+### 5.1 The benchmark, in three findings
+
+Competitors read: `itum1.co.il`, `arg-itum.co.il`, `u-marom.co.il`, `roofschamp.co.il`,
+`opalroofs.co.il` — the contractor sites that recurred across the head-term queries.
+
+1. **Depth they had and we did not.** A price per square metre on the service page itself (a
+   9-row table with an "updated" stamp, a "מחירון 2026" table, three separate price URLs and a
+   calculator), layer build-ups with quantities and waiting times, standard numbers, warranty
+   lengths, a registration number or an "אוטם מורשה" certificate, a named owner, a review widget.
+   Their weakness is the same thing: on four of the five sites the prices contradict each other
+   between pages, one rewrites its "updated this month" line from the visitor's clock, and the
+   superlatives are unsupported. One source for every price, with a real date, answers both.
+2. **Link flow.** They hang the roof types and the cities under the roof-sealing hub in the menu
+   (21 children on one site), repeat a sibling-service grid on every page and list dozens of cities
+   on the hub. We linked 4 of 7 siblings and 4 of 23 cities in a service page's body, the core
+   service page was not a hub, and no guide linked a city or another guide. Their weakness: city
+   names as plain text, an orphaned areas page, broken links, no breadcrumbs on three of five.
+3. **Questions they answer and we did not.** The price per metre by method; how many years of
+   warranty; whether a roof can be sealed in winter or in rain; whether the roof must be cleared
+   and the solar heaters moved; when the roof can be used again; who is allowed to do the work;
+   what a flood test after sealing is; 4 mm or 5 mm sheets; who pays in a shared building; tiled
+   and sheet-metal roofs; a local repair or a full re-seal.
+
+Also observed: answers synthesised by a search tool leaned on directories and portals (midrag,
+pro.co.il, d.co.il, shiplus) far more than on any contractor's own site.
+
+### 5.2 What shipped in the repo (not yet deployed)
+
+| Framework item                           | What changed                                                                                                                                                       |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Brand + service + area in page text      | The entity line and a four-badge trust row under the H1 of 33 pages (`PageHeader trust`); the homepage eyebrow; a "who and where" row on every service page        |
+| Direct answer with price and duration    | A quick-facts block of four Q&A rows under each service page's answer block; the confirmed ranges in the answer on `/pricing/` and in the first FAQ                |
+| Trust badges                             | Only free facts: since 2014, diagnosis before sealing, a written quote, a written warranty. Insurance, licence and a warranty length are **not** shown (facts §D)  |
+| Homepage                                 | Core service first, the other seven grouped under it; an "active leak now?" strip in the hero and a one-tap checkbox in the form — neither with a time promise     |
+| Cost, process, buyer's guide per service | Own price rows where confirmed and a cost model where not; `workSteps`; `buyerChecks`                                                                              |
+| Hub and spoke                            | `/services/roof-sealing/` links all 7 siblings and all 23 cities; every service page links all 7 siblings; every city page links the rest of its sub-region        |
+| Guides                                   | The 8 guides link their services and cities in copy; `/blog/` is grouped into topic clusters; guide-to-guide links; the price table inside the two cost-led guides |
+| Duplicate host                           | A `noindex` header rule for the `pages.dev` hostnames (`public/_headers`)                                                                                          |
+| Structured data                          | `OfferCatalog` on `/pricing/` and `Offer` on the four priced services, from `priceRows`                                                                            |
+
+### 5.3 Six guides written and waiting — `content/articles/pending/`
+
+Not published: each needs two approved images before the build will pass (CLAUDE.md §14), and that
+needs the owner's yes to roughly twelve renderings.
+
+| Guide (slug)                            | Cluster it joins                                  |
+| --------------------------------------- | ------------------------------------------------- |
+| `active-leak-in-winter`                 | עונות ותחזוקה — the in-season one; publish first  |
+| `flood-test-after-roof-sealing`         | new: checking the work and the contractor         |
+| `bituminous-sheets-4mm-or-5mm`          | the same new cluster                              |
+| `spot-repair-or-full-resealing`         | סימנים ואבחון                                     |
+| `who-pays-roof-sealing-shared-building` | new: shared buildings, responsibility and the law |
+| `why-tiled-roof-leaks`                  | שיטות וחומרים                                     |
+
+### 5.4 Topics researched and not written, with the reason
+
+- **How to check a contractor before signing, and whether "אוטם מורשה" is a licence** — the
+  strongest lead to a phone call. Blocked: it has to discuss registration and insurance, and ours
+  are unconfirmed.
+- **How many years of warranty, and what a warranty really covers** — held: the owner chose to
+  state no number, and the guide would sit beside market figures.
+- **Whitening over bitumen sheets, and how often** — deferred to February (growth-plan §2).
+- **Basement: outside, inside, sheets or injection** · **Exterior wall: how, and when rope access
+  is needed** · **Sheet-metal and insulated-panel roofs** · **Sprayed polyurethane or sheets** ·
+  **Is a thermal camera reliable** — the next wave; none needs a business fact.
+
+### 5.5 What only the owner can do, in order of leverage
+
+1. **A Google Business Profile** as a service-area business with the address hidden. For "service
+   - city" questions it is the largest single source behind Google's AI answers, and the site has
+     none.
+2. **Search Console: read the index status.** On 2026-10-14 only 2 of 51 pages had ever been
+   crawled and Google's chosen canonical for `/` was a foreign domain. Nothing has been checked
+   since. None of the above matters for Google's AI answers until the pages are indexed.
+3. **Bing Webmaster Tools** — import the property from Search Console. Bing's index feeds Copilot
+   and, in part, ChatGPT search.
+4. **Answer the three open facts** (insurance, registered contractor and its number, same-day
+   winter response) and the two questions under business-facts §D (the whitening price, the free
+   quote).
+5. **Listings off the site** — midrag, d.co.il, b144, easy, a Facebook page — with the same name
+   and phone. Evidence that this moves AI citations in Israel: none published; by analogy only.

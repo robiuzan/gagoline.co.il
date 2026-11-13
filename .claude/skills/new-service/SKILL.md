@@ -5,6 +5,23 @@ description: Add or deepen a service page the data-driven way — append to serv
 
 # Add or deepen a service page
 
+> **State as of 2026-11-13 — read this before the rest.** The text below describes the site before
+> the depth work and is kept for its reasoning; the numbers and the interface in it are stale. What
+> is true now:
+>
+> - The depth layer is `lib/service-depth.ts`, and its `ServiceDepth` interface is the contract.
+>   `serviceDepth` is a full `Record<ServiceSlug, …>`, so a service missing a field fails typecheck.
+> - Since 2026-11-13 the interface also requires `glance` (the quick-facts sentences), `costNote`
+>   (what drives the price — never a shekel figure), `workSteps` (the work itself, in order) and
+>   `buyerChecks` (what to check with any contractor — never a claim about us). The template that
+>   renders them, and the order of blocks, is `docs/content-standards.md` §3.
+> - Prices live only in `priceRows` (`lib/content.ts`), keyed by slug. A new service gets a row
+>   only with the owner's number; `priceRefs` says which rows a page may quote.
+> - "מתי כדאי לפנות אלינו" is per service already (`whenToCall`). Related services come from
+>   `relatedServices`; every service page links all its siblings, in that order.
+> - Two sentences in `lib/service-depth.ts` are quoted by the live announcement bar; the file's
+>   header names them. Rewording either fails the build.
+
 **All 8 existing service pages carry ~80 unique words** — one `serviceMeta.description` plus two blocks
 shared verbatim with every other service page. The unique text on a service page is currently **one
 paragraph**. Deepening the eight that exist matters far more than adding a ninth.

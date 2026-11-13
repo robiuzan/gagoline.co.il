@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronLeft, MapPin } from "lucide-react";
-import { regions, citiesInRegion } from "@/lib/site-config";
+import { regions, citiesInRegion, inCity } from "@/lib/site-config";
 import { areasContent, serviceCards } from "@/lib/content";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/ui/Section";
@@ -31,6 +31,7 @@ export default function AreasPage() {
       <PageHeader
         title="אזורי שירות — איטום גגות בתל אביב והמרכז"
         crumbs={[{ label: "בית", href: "/" }, { label: "אזורי שירות" }]}
+        trust
       />
 
       <Section tone="white">
@@ -76,7 +77,7 @@ export default function AreasPage() {
                       href={`/areas/${c.slug}/`}
                       className="flex items-center justify-between gap-2 rounded-xl border border-gray-100 bg-white px-4 py-3 text-sm font-medium text-gray-700 hover:border-secondary hover:text-secondary-600"
                     >
-                      איטום גגות ב{c.name}
+                      איטום גגות {inCity(c)}
                       <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden />
                     </Link>
                   </li>

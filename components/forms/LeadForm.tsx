@@ -61,6 +61,7 @@ export function LeadForm({ className }: { className?: string }) {
     const d = new FormData(form);
     const text = [
       `שלום, אני ${(d.get("name") as string) || ""}.`.trim(),
+      d.get("urgent") ? "יש אצלי נזילה פעילה עכשיו." : "",
       (d.get("service") as string) ? `מעוניין/ת ב: ${d.get("service")}.` : "",
       (d.get("message") as string) || "",
       `טלפון לחזרה: ${phone}`,
@@ -120,6 +121,14 @@ export function LeadForm({ className }: { className?: string }) {
     setSendError(null);
     setStatus("sending");
 
+    /**
+     * The triage flag: the visitor ticked "יש נזילה פעילה עכשיו". It changes what the INBOX sees —
+     * the subject line and one field — so an active leak is read first. It promises the visitor
+     * nothing: no response time is attached to it anywhere on the site (business-facts §E is 🔶).
+     * In dataLayer it travels as a boolean, never as text, so no PII rule is touched.
+     */
+    const urgent = Boolean(data.get("urgent"));
+
     // No access key (local dev only): simulate so `next dev` works. Production builds always
     // ship a provisioned key, so an empty key in production is a misconfig — fall back to
     // WhatsApp rather than silently pretending the lead was sent.
@@ -147,11 +156,14 @@ export function LeadForm({ className }: { className?: string }) {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `פנייה חדשה מהאתר — ${name}`,
+          subject: urgent
+            ? `נזילה פעילה — פנייה חדשה מהאתר — ${name}`
+            : `פנייה חדשה מהאתר — ${name}`,
           from_name: siteConfig.name,
           name,
           // The NORMALISED number, so the inbox always receives something dialable.
           phone,
+          urgent: urgent ? "כן — נזילה פעילה עכשיו" : "לא סומן",
           service: (data.get("service") as string) || "לא צוין",
           message: (data.get("message") as string) || "—",
         }),
@@ -160,7 +172,7 @@ export function LeadForm({ className }: { className?: string }) {
       if (!res.ok || !result.success) throw new Error("bad status");
       setStatus("done");
       // GTM conversion hook: fires only on a CONFIRMED send (the dev simulation above does not).
-      trackEvent("lead_submit", { form: "lead" });
+      trackEvent("lead_submit", { form: "lead", urgent });
       // Then hand the conversion a URL. The dataLayer push above is the precise signal; the
       // /thank-you/ page view is the durable one, and it is the only one a Google Ads URL-based
       // conversion — or a container with no custom-event trigger — can see. The full navigation is
@@ -276,6 +288,25 @@ export function LeadForm({ className }: { className?: string }) {
           </p>
         )}
       </div>
+
+      {/*
+       * Triage, before the optional fields: one tap, and the lead arrives flagged. A native
+       * checkbox inside its own label — the whole 44-px row is the target, and it needs no
+       * aria wiring beyond what the label already gives it.
+       */}
+      <label
+        htmlFor="lf-urgent"
+        className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-gray-200 bg-gray-50 px-3 text-sm font-medium text-gray-800"
+      >
+        <input
+          id="lf-urgent"
+          name="urgent"
+          type="checkbox"
+          value="yes"
+          className="h-5 w-5 shrink-0 accent-primary"
+        />
+        {leadFormContent.urgentLabel}
+      </label>
 
       <div>
         <label

@@ -5,7 +5,7 @@
  *
  * 🔶 = assumption from the brief; confirm with client (esp. prices, stats, testimonials).
  */
-import { services, type RegionId, type ServiceSlug } from "@/lib/site-config";
+import { services, siteConfig, type RegionId, type ServiceSlug } from "@/lib/site-config";
 
 export type IconName =
   | "ShieldCheck"
@@ -62,7 +62,9 @@ const serviceMeta: Record<ServiceSlug, ServiceMeta> = {
     icon: "Building",
   },
   "roof-whitening": {
-    tagline: "בידוד תרמי לקיץ",
+    // Was "בידוד תרמי לקיץ" — which the page's own copy contradicts ("אינה תחליף לבידוד תרמי
+    // מלא", lib/service-depth.ts). The tagline now says what whitening does.
+    tagline: "להורדת חום הגג בקיץ",
     description:
       "הלבנת הגג להחזרת קרינת השמש — מורידה את חום הבית בקיץ ומאריכה את חיי שכבת האיטום.",
     icon: "Sun",
@@ -131,15 +133,231 @@ export const trustStats = [
 ] as const;
 
 /**
- * Indicative price ranges (🔶 ALL assumptions — confirm before publishing).
- * Per brief C1/C3 and competitor market data.
+ * The entity line and the trust row that sit directly under the page header of every core
+ * commercial page (the service pages, the city pages, both hubs, the price page).
+ *
+ * WHY IT EXISTS. Measured on the 2026-11-02 export: the brand name was absent from the body text of
+ * 8/8 service pages and 23/23 city pages — it lived only in `<title>` and the footer copyright — and
+ * no inner page carried a single trust statement above the fold. An answer engine deciding who
+ * "איטום גגות בתל אביב" refers to found the three things it needs (who, what, where) together on
+ * one page only: /about/. This row states them once, near the top, in visible text.
+ *
+ * It is CHROME, not copy: the same row on 33 pages adds no unique words and must never be counted
+ * toward a page's depth floor or the doorway test (docs/content-standards.md §1, §2).
+ *
+ * Every badge is a confirmed fact:
+ *   - "פעילים מאז 2014" — the manifest's foundedYear;
+ *   - "קבלן רשום", "ביטוח צד ג׳" and the same-day winter visit — confirmed by the owner in chat on
+ *     2026-11-13 (docs/business-facts.md §B/§C/§E). The registration NUMBER was not given, so it is
+ *     not shown; add it to the label the day it is (§C);
+ *   - "אחריות בכתב" — free to state, and the owner chose on 2026-11-13 that no length is published;
+ *   - "אבחון לפני כל איטום" — the described method (content-standards §6).
+ * The same-day line is worded exactly as the owner confirmed it — an ACTIVE leak, in the RAINY
+ * season, a visit the SAME DAY — with no hour and nothing wider.
  */
-export const priceRows = [
-  { service: "איטום ביריעות ביטומניות", from: '80–120 ₪ למ"ר' },
-  { service: "זיפות גגות", from: '40–60 ₪ למ"ר' },
-  { service: "סיוד והלבנת גגות", from: '14–18 ₪ למ"ר' },
-  { service: "איתור נזילות (ביקור ואבחון)", from: "החל מ-250 ₪" },
-] as const;
+export const entityLine = `${siteConfig.name} — ${services[0].name} בתל אביב והמרכז`;
+
+export type BadgeIcon =
+  | "CalendarCheck"
+  | "BadgeCheck"
+  | "ShieldCheck"
+  | "FileCheck"
+  | "Search"
+  | "Clock";
+
+export const trustBadges: readonly { icon: BadgeIcon; label: string }[] = [
+  { icon: "CalendarCheck", label: `פעילים מאז ${siteConfig.founded}` },
+  { icon: "BadgeCheck", label: "קבלן רשום" },
+  { icon: "ShieldCheck", label: "ביטוח צד ג׳" },
+  { icon: "FileCheck", label: "אחריות בכתב" },
+  { icon: "Search", label: "אבחון לפני כל איטום" },
+  { icon: "Clock", label: "נזילה פעילה בחורף: ביקור באותו יום" },
+];
+
+/**
+ * Homepage hero copy. It was typed into components/marketing/Hero.tsx; it lives here now because
+ * copy never belongs in JSX (CLAUDE.md §2 rule 6).
+ *
+ * `title`, `lead`, `points` and the form strings are the owner-era wording, moved unchanged.
+ * Two of them are still 🔶 and are deliberately neither expanded nor repeated anywhere new:
+ * "צוות מקצועי משלנו" (business-facts §B) and "הצעת מחיר חינם" — the price table on the same page
+ * lists the diagnosis visit from 250 ₪, and whether that fee is credited is still open (§D).
+ *
+ * `eyebrow` is new: brand + core service + area in the first visible line of the page, which the
+ * H1 does not carry.
+ *
+ * `urgent` is the "emergency option" the framework asked for. Its promise is the one the owner
+ * confirmed on 2026-11-13 — an active leak in the rainy season gets a visit the same day
+ * (business-facts §E) — and nothing wider: no hour, no "24/7", no "חירום". The temporary-fix
+ * sentence is the roof-sealing weather note, already on the site. It invites a call without
+ * telling anyone not to use the form right under it.
+ */
+export const heroContent = {
+  eyebrow: `${siteConfig.name} · ${services[0].name} בתל אביב והמרכז · מאז ${siteConfig.founded}`,
+  title: "איטום גגות מקצועי שמחזיק שנים",
+  lead: "מאתרים את מקור הנזילה, אוטמים בחומרים מתקדמים ונותנים אחריות בכתב — מחיר שקוף, עבודה נקייה, בלי הפתעות.",
+  points: ["אבחון מקור הנזילה", "אחריות בכתב", "צוות מקצועי משלנו"],
+  callLabel: "חייגו עכשיו:",
+  whatsappLabel: "וואטסאפ",
+  whatsappMessage: "היי, אני מעוניין/ת בהצעת מחיר לאיטום גג",
+  urgent: {
+    title: "נזילה פעילה עכשיו?",
+    body: "בעונת הגשמים, לנזילה פעילה מגיעים באותו יום — ומהיר יותר פשוט להתקשר. גם באמצע החורף אפשר לעצור נזילה פעילה בפתרון זמני, ואת האיטום המלא מבצעים בחלון ללא גשם.",
+    cta: "התקשרו",
+  },
+  formTitle: "קבלו הצעת מחיר חינם",
+  formIntro: "השאירו פרטים ונחזור אליכם עם פתרון — ללא התחייבות.",
+} as const;
+
+/**
+ * Indicative price ranges.
+ *
+ * CONFIRMED by the owner in chat on 2026-11-13 ("Yes, all four are right" — docs/business-facts.md
+ * §D). Until that day every number here was an assumption from the brief, and nothing outside the
+ * price table was allowed to repeat one. Now they are the single source for every price the site
+ * states: the table, the service pages, the answer blocks, the FAQ, llms.txt and the Offer JSON-LD
+ * all read these rows, so a corrected number changes everywhere at once.
+ *
+ * `slug` is the join key the rows never had — without it a service page could not find its own
+ * range. `min` / `max` feed the table, the sentences and the schema alike — there is no separate
+ * display string to keep in step with them.
+ *
+ * STILL NOT CONFIRMED, and therefore absent: a range for איטום גגות as a whole (it is priced by
+ * method — see `priceRefs`), for balcony, exterior-wall and basement sealing, and whether the
+ * diagnosis fee is credited against the job. Do not add a row without the owner's number.
+ */
+export interface PriceRow {
+  slug: ServiceSlug;
+  /** The label in the price table. */
+  service: string;
+  min: number;
+  /** `null` = an open-ended "from" price. */
+  max: number | null;
+  per: "sqm" | "visit";
+}
+
+export const priceRows: readonly PriceRow[] = [
+  {
+    slug: "bituminous-sheets",
+    service: "איטום ביריעות ביטומניות",
+    min: 80,
+    max: 120,
+    per: "sqm",
+  },
+  {
+    slug: "roof-tarring",
+    service: "זיפות גגות",
+    min: 40,
+    max: 60,
+    per: "sqm",
+  },
+  {
+    slug: "roof-whitening",
+    service: "סיוד והלבנת גגות",
+    min: 14,
+    max: 18,
+    per: "sqm",
+  },
+  {
+    slug: "leak-detection",
+    service: "איתור נזילות (ביקור ואבחון)",
+    min: 250,
+    max: null,
+    per: "visit",
+  },
+];
+
+export function priceFor(slug: ServiceSlug): PriceRow | undefined {
+  return priceRows.find((r) => r.slug === slug);
+}
+
+/**
+ * The date the ranges were last confirmed, shown under every price table. A real date, moved only
+ * when the owner confirms or changes a number — a price with no date is the kind of figure both a
+ * reader and an answer engine have learned to discount.
+ */
+export const pricesConfirmedISO = "2026-11-13";
+
+/** Strings of the price table itself (components/ui/PriceTable.tsx). */
+export const priceTableContent = {
+  caption: "מחירים לפי שירות",
+  serviceHead: "שירות",
+  rangeHead: "מחיר",
+  // Number-neutral: the same label sits under a one-row table and a four-row one.
+  updatedLabel: "עדכון אחרון:",
+  /** The words around the numbers in a table cell. The numbers themselves come from the row. */
+  fromPrefix: "החל מ-",
+  currency: "₪",
+  perSqm: "למ״ר",
+} as const;
+
+/**
+ * A price as it reads inside a Hebrew sentence: "בין 40 ל-60 ₪ למ״ר", "החל מ-250 ₪".
+ *
+ * Deliberately NOT the table's "40–60": two numbers joined by a dash are reordered by the bidi
+ * algorithm inside right-to-left text, and a plain string (an answer block, a FAQ answer, JSON-LD,
+ * llms.txt) has no `dir="ltr"` island to protect it. "בין … ל-…" reads the same everywhere.
+ */
+export function pricePhrase(row: PriceRow): string {
+  const unit = row.per === "sqm" ? " למ״ר" : "";
+  return row.max === null
+    ? `החל מ-${row.min} ₪${unit}`
+    : `בין ${row.min} ל-${row.max} ₪${unit}`;
+}
+
+/**
+ * Which price rows a service page may quote.
+ *
+ * Four services have a row of their own. איטום גגות has none because it is not one job: it is
+ * priced by the method the roof needs, so its page quotes the two method rows. The other three
+ * (balcony, exterior wall, basement) have no confirmed range, and their pages say how the price is
+ * built instead of naming a number.
+ */
+export const priceRefs: Record<ServiceSlug, readonly ServiceSlug[]> = {
+  "roof-sealing": ["roof-tarring", "bituminous-sheets"],
+  "roof-tarring": ["roof-tarring"],
+  "bituminous-sheets": ["bituminous-sheets"],
+  "balcony-sealing": [],
+  "leak-detection": ["leak-detection"],
+  "exterior-wall-sealing": [],
+  "roof-whitening": ["roof-whitening"],
+  "basement-sealing": [],
+};
+
+/** The rows behind `priceRefs`, in the order declared there. */
+export function pricesForService(slug: ServiceSlug): readonly PriceRow[] {
+  return priceRefs[slug].flatMap((ref) => {
+    const row = priceFor(ref);
+    return row ? [row] : [];
+  });
+}
+
+/**
+ * The price sentence for a service, built from the rows — never typed. Empty when the service has
+ * no confirmed range, so the caller falls back to the cost model alone.
+ */
+export function priceSentence(slug: ServiceSlug): string {
+  const rows = pricesForService(slug);
+  if (rows.length === 0) return "";
+  const name = services.find((s) => s.slug === slug)?.name ?? "";
+  const own = rows.length === 1 && rows[0]?.slug === slug ? rows[0] : undefined;
+  // The sentence names its own subject, so it still makes sense when an answer engine lifts it
+  // without the heading above it (docs/content-standards.md §5: "self-contained").
+  if (own) {
+    return own.per === "visit"
+      ? `ביקור ואבחון לאיתור נזילה: ${pricePhrase(own)}.`
+      : `מחיר ${name}: ${pricePhrase(own)}.`;
+  }
+  // Several rows = the core service, priced by method. The two methods with a confirmed range are
+  // not the whole service: the closing clause says so, so an engine lifting this sentence cannot
+  // read "40–120 ₪" as the price of every roof (audit, 2026-11-13).
+  const parts = rows.map((r) => `${r.service} — ${pricePhrase(r)}`);
+  return `מחיר ${name} תלוי בשיטה: ${parts.join("; ")}. ${unpricedMethodsNote}`;
+}
+
+/** The methods and roof types the core service covers that have no published range. */
+export const unpricedMethodsNote =
+  "לציפוי אלסטומרי, לגג רעפים ולגג איסכורית המחיר נקבע בביקור.";
 
 /**
  * Testimonials — REMOVED 2026-08-17.
@@ -162,11 +380,17 @@ export const priceRows = [
  * `Review` / `AggregateRating` JSON-LD ships only once these exist (docs/schema-graph.md §4.1).
  */
 
-/** General FAQs (brief D5). */
+/**
+ * General FAQs (brief D5).
+ *
+ * The first answer carried no number until 2026-11-13, because every range was unconfirmed. It now
+ * quotes the confirmed method ranges, interpolated from `priceRows` (never typed) — it is the
+ * answer the homepage and /faq/ FAQPage JSON-LD give for "כמה עולה איטום גג".
+ */
 export const faqs = [
   {
     q: "כמה עולה איטום גג?",
-    a: "המחיר תלוי בסוג הגג, בשטח ובשיטת האיטום. אנחנו מגיעים לביקור, מאתרים את מקור הבעיה ונותנים הצעת מחיר שקופה ומפורטת — ללא התחייבות.",
+    a: `${priceSentence("roof-sealing")} אלה טווחים להתרשמות: בתוך כל טווח, המחיר נקבע לפי שטח הגג וכמות פרטי הקצה — מעקות, נקזים ומעברי צנרת. המחיר המחייב ניתן בהצעה כתובה, אחרי ביקור בגג.`,
   },
   {
     q: "כמה זמן מחזיק איטום גג ומה האחריות?",
@@ -194,7 +418,7 @@ export const faqs = [
   },
   {
     q: "באילו אזורים אתם נותנים שירות?",
-    a: 'תל אביב והמרכז, עד רדיוס של כ-50 ק"מ. אם אתם לא בטוחים שאתם בטווח — התקשרו ונבדוק.',
+    a: "תל אביב והמרכז, עד רדיוס של כ-50 ק״מ. אם אתם לא בטוחים שאתם בטווח — התקשרו ונבדוק.",
   },
 ] as const;
 
@@ -261,16 +485,20 @@ export const areasContent = {
 /**
  * Copy for `/pricing/` (was 87 words — the thinnest commercial page on the site).
  *
- * THE CONSTRAINT THAT SHAPED THIS PAGE: all four ranges in `priceRows` are UNCONFIRMED —
- * docs/business-facts.md §D tags every one of them 🔶. So the page could not be deepened by saying
- * more about the numbers. It is deepened by explaining what DRIVES a price and what a written quote
- * must contain, which is trade-general and free to state, and which is also what someone typing
- * "כמה עולה איטום גג" actually needs.
+ * THE CONSTRAINT THAT SHAPED THIS PAGE: until 2026-11-13 all four ranges in `priceRows` were
+ * unconfirmed, so the page could not be deepened by saying more about the numbers. It was deepened
+ * by explaining what DRIVES a price and what a written quote must contain, which is trade-general,
+ * and which is also what someone typing "כמה עולה איטום גג" actually needs. That structure stays.
  *
- * Deliberately absent until §D is answered: whether the call-out fee is credited against the job
- * (the doc calls it the #1 pre-purchase question), any warranty term in years, any discount, and
- * any claim about being cheaper than anyone. The FAQ below asks what to check with ANY contractor
- * rather than stating this business's policy — that is the difference between advice and a claim.
+ * Since the owner confirmed the four ranges (business-facts §D), the answer block leads with them —
+ * content-standards §5 asks for the concrete number where one exists — and the page carries Offer
+ * JSON-LD built from the same rows.
+ *
+ * Still absent, deliberately: whether the diagnosis fee is credited against the job (the doc calls
+ * it the #1 pre-purchase question), any warranty term in years (the owner chose "no number"), any
+ * discount, and any claim about being cheaper than anyone. The FAQ below asks what to check with
+ * ANY contractor rather than stating this business's policy — the difference between advice and a
+ * claim.
  */
 export const pricingContent = {
   /** The /pricing/ quote block (backlog §8.8). Promises nothing the site does not already promise. */
@@ -283,8 +511,7 @@ export const pricingContent = {
     "ללא התחייבות",
   ],
   answerQ: "כמה עולה איטום גג?",
-  answerA:
-    "מחיר איטום גג נקבע לפי שטח הגג, סוג הגג, מספר שכבות האיטום שצריך להסיר, כמות פרטי הקצה והנגישות אליו. שני גגות באותו גודל יכולים להיבדל מאוד במחיר אם באחד צריך להסיר שלוש שכבות ישנות ולתקן שיפועים. לכן המחיר המחייב ניתן אחרי ביקור, ולא בטלפון.",
+  answerA: `${priceSentence("roof-sealing")} בתוך כל טווח, המחיר נקבע לפי שטח הגג, כמות פרטי הקצה, מצב המשטח והנגישות. המחיר המחייב ניתן בכתב אחרי ביקור, ולא בטלפון.`,
 
   intro: [
     "הטווחים שבטבלה נועדו לתת סדר גודל לפני שמזמינים ביקור, לא להיות הצעת מחיר. הם משתנים לפי מצב הגג בפועל, ואנחנו מעדיפים להגיד את זה מראש מאשר לתת מספר בטלפון ולתקן אותו אחר כך.",
@@ -495,6 +722,11 @@ export const servicesContent = {
       slug: "roof-whitening",
     },
   ],
+
+  /** The sentence that links the service hub to the area hub, split around the link. */
+  areasLead: "את כל השירותים האלה אנחנו מבצעים בתל אביב ובכל אזור המרכז — ראו את ",
+  areasLinkLabel: "אזורי השירות והערים שאנחנו עובדים בהן",
+  areasTail: ".",
 } as const;
 
 /**
@@ -547,6 +779,12 @@ export const galleryContent = {
  * commits to ("לצורך מתן מענה והצעת מחיר בלבד"). Do not widen it beyond what that page says.
  */
 export const leadFormContent = {
+  /**
+   * The triage checkbox (docs/growth-plan.md §7 planned it as the "נזילה פעילה עכשיו" field). It is
+   * the visitor describing their own situation, not a promise from us: it flags the lead in the
+   * inbox so an active leak is read first. No response time is attached to it anywhere.
+   */
+  urgentLabel: "יש נזילה פעילה עכשיו",
   errors: {
     name: "נשמח לדעת איך לפנות אליכם.",
     phoneMissing: "בלי מספר טלפון לא נוכל לחזור אליכם.",
@@ -682,12 +920,147 @@ export const relatedServices: Record<ServiceSlug, readonly ServiceSlug[]> = {
  *
  * Every claim here is on the "free to state" list in docs/content-standards.md §6: the
  * diagnosis-first method as a described process, a written quote, and "אחריות בכתב" as an
- * unqualified statement that a written warranty is given. NO duration, NO price, NO volume — all
- * three are still 🔶.
+ * unqualified statement that a written warranty is given. NO warranty duration and NO volume —
+ * both are still 🔶.
+ *
+ * TWO BLOCKS SINCE 2026-11-13. The first is new and is the one an answer engine needs for the head
+ * term: what the service includes, how the method is chosen and how long it takes, with the brand
+ * and the area in the same span. Its duration is the hedged range the roof-sealing page already
+ * states. It names NO price on purpose: the homepage already states the confirmed ranges twice —
+ * in the price table and in the first FAQ — and a third copy of the same sentence made this block
+ * a near-duplicate of the core service page's. The second block is the original, unchanged.
  */
-export const homeAnswer = {
-  q: "איך בוחרים קבלן לאיטום גג?",
-  a: "לפני שאוטמים צריך לדעת מאיפה המים נכנסים. קבלן שנוקב במחיר בטלפון, בלי לראות את הגג, מנחש — ולכן גם טועה. אנחנו מגיעים לגג, מאתרים את נקודת החדירה, ומסבירים איזו שיטה מתאימה למשטח שלכם. ההצעה נמסרת בכתב, מפורטת לפי שלבים, ועם אחריות בכתב.",
+export const homeAnswers = [
+  {
+    q: "מה כולל איטום גגות בתל אביב ובמרכז?",
+    a: `איטום גגות ב${siteConfig.name}, בתל אביב ובאזור המרכז, מתחיל באיתור מקור הנזילה וממשיך בהכנת המשטח, בפריסת שכבת האיטום ובטיפול במעקות, בנקזים ובמעברי הצנרת. השיטה — זיפות, יריעות ביטומניות או ציפוי אלסטומרי — נקבעת לפי סוג הגג ומצב השכבה הקיימת, והמחיר נקבע לפי השיטה. איטום גג פרטי טיפוסי נמשך בין יום אחד לשלושה ימי עבודה, בחלון ללא גשם, ומסתיים באחריות בכתב.`,
+  },
+  {
+    q: "איך בוחרים קבלן לאיטום גג?",
+    a: "לפני שאוטמים צריך לדעת מאיפה המים נכנסים. קבלן שנוקב במחיר בטלפון, בלי לראות את הגג, מנחש — ולכן גם טועה. אנחנו מגיעים לגג, מאתרים את נקודת החדירה, ומסבירים איזו שיטה מתאימה למשטח שלכם. ההצעה נמסרת בכתב, מפורטת לפי שלבים, ועם אחריות בכתב.",
+  },
+] as const;
+
+/**
+ * The homepage service section, as a cluster instead of eight equal tiles.
+ *
+ * The flat grid put איטום מרתפים at the same weight as איטום גגות and told neither a visitor nor a
+ * crawler which service the business is about. The cluster says it in the layout: the core service
+ * first and larger, the roof methods under it, and the jobs that turn out not to be the roof after
+ * that. All eight services still get a link — docs/link-graph.md §2 requires it.
+ *
+ * Trade-general wording only. No price, no warranty term, no capability claim beyond the eight
+ * service names the site already publishes.
+ */
+export const serviceClusters = {
+  eyebrow: "מה אנחנו עושים",
+  title: "איטום גגות — והשירותים שסביבו",
+  subtitle:
+    "הכול מתחיל באיתור מקור הנזילה. רק אז נקבעת השיטה — לפי סוג הגג, מצב השכבה הקיימת ונקודת החדירה של המים.",
+  core: "roof-sealing" as ServiceSlug,
+  coreLabel: "השירות המרכזי",
+  coreCta: "לכל הפרטים על איטום גגות",
+  groups: [
+    {
+      title: "לגג עצמו — שיטות איטום והגנה",
+      slugs: ["roof-tarring", "bituminous-sheets", "roof-whitening"],
+    },
+    {
+      title: "אבחון, ואיטום כשהמים לא מגיעים מהגג",
+      slugs: [
+        "leak-detection",
+        "balcony-sealing",
+        "exterior-wall-sealing",
+        "basement-sealing",
+      ],
+    },
+  ] as readonly { title: string; slugs: readonly ServiceSlug[] }[],
+  cardCta: "למידע נוסף",
+} as const;
+
+/**
+ * Shared strings of the service-page template that are not per-service copy.
+ *
+ * The per-service text lives in lib/service-depth.ts. What is here is the scaffolding around it:
+ * the questions of the quick-facts block, the warranty sentence every sealing job shares, and the
+ * headings of the buyer's guide, the work steps and the link grids.
+ *
+ * `warranty` says exactly what the site may say: a written warranty is given, and its length and
+ * scope are written into the quote. The owner chose "no number" on 2026-11-13 (business-facts §D).
+ * `whoWhere` is built from the manifest, not typed: the brand, the area and the founding year.
+ */
+export const serviceTemplate = {
+  glanceTitle: "בקצרה",
+  includesQ: (name: string) => `מה כולל ${name}?`,
+  costQ: (name: string) => `כמה עולה ${name}?`,
+  timeQ: (name: string) => `כמה זמן נמשך ${name} ומה האחריות?`,
+  whoQ: "מי מבצע את העבודה ובאילו אזורים?",
+  warranty:
+    "העבודה מסתיימת באחריות בכתב; מה היא מכסה ולכמה זמן — כתוב ונמסר לכם לפני שמתחילים.",
+  whoWhere: (name: string) =>
+    `${siteConfig.name} מבצעת ${name} בתל אביב ובכל אזור המרכז, ברדיוס של עד כ-50 ק״מ — לבתים פרטיים, לבניינים משותפים ולעסקים. ${siteConfig.name} עוסקת באיטום גגות מאז ${siteConfig.founded}.`,
+
+  priceTitle: (name: string) => `מחיר ${name}`,
+  /** The price heading when the page's only row is the diagnosis visit, not the repair. */
+  priceTitleVisit: "מחיר הביקור והאבחון",
+  /**
+   * The caveat next to every price. Three forms, because one sentence cannot be right for all
+   * three cases: a single range, several ranges, and the diagnosis fee — which is not a range and
+   * is not the price of the repair. Chosen by `priceNoteFor()` below; never picked by hand.
+   */
+  priceNoteOne: "הטווח מובא להתרשמות. המחיר המחייב ניתן בכתב, אחרי ביקור ואבחון.",
+  priceNoteMany: "המחירים מובאים להתרשמות. המחיר המחייב ניתן בכתב, אחרי ביקור ואבחון.",
+  priceNoteVisit:
+    "זה מחיר הביקור והאבחון בלבד. מחיר התיקון נקבע לפי מה שמתגלה בבדיקה, ונמסר בכתב לפני שמתחילים.",
+  priceLinkLead: "מה קובע את המחיר ומה צריכה לכלול הצעה כתובה — בעמוד ",
+  priceLinkLabel: "טווחי המחיר לאיטום גג",
+  /** The same link on a page with no price of its own — a roof-price label would mislead there. */
+  priceLinkLabelGeneric: "המחירון",
+  priceLinkTail: ".",
+
+  stepsTitle: (name: string) => `${name}: שלבי העבודה בשטח`,
+  processTitle: "מהפנייה ועד האחריות",
+  /** The sentence under the shared process, split around its link to /about/. */
+  processOutroLead:
+    "אותו תהליך חוזר בכל עבודה שאנחנו מבצעים — אבחון לפני חומר, והצעה כתובה לפני התחלה. ",
+  processOutroLinkLabel: "עוד עלינו ועל שיטת העבודה",
+  processOutroTail: ".",
+
+  buyerTitle: (name: string) => `מה לבדוק לפני שמזמינים ${name}`,
+  buyerIntro:
+    "הבדיקות האלה תקפות מול כל קבלן, גם מולנו. הן מה שמבדיל בין הצעה שאפשר להשוות לבין מספר על דף.",
+
+  siblingsTitle: "כל שירותי האיטום שלנו",
+  /** Only on the core service page — the hub of the service silo. */
+  hubSiblingsTitle: "השיטות והשירותים שסביב איטום גגות",
+  hubCitiesTitle: "איטום גגות לפי עיר",
+  hubCitiesIntro:
+    "אנחנו עובדים בתל אביב ובכל אזור המרכז. לכל עיר עמוד משלה, עם סוגי הגגות שמאפיינים אותה ומה שנכשל בהם בדרך כלל.",
+} as const;
+
+/**
+ * The caveat for a set of price rows: the diagnosis fee has its own, one range reads in the
+ * singular, several in the plural.
+ */
+export function priceNoteFor(rows: readonly PriceRow[]): string {
+  if (rows.length === 1 && rows[0]?.per === "visit")
+    return serviceTemplate.priceNoteVisit;
+  return rows.length > 1 ? serviceTemplate.priceNoteMany : serviceTemplate.priceNoteOne;
+}
+
+/**
+ * "In {region}" — the region names need their own inflection, because Hebrew folds the article
+ * into the preposition: השרון → בשרון, not "בהשרון". Used by the city pages' cluster grid.
+ */
+export const regionIn: Record<RegionId, string> = {
+  "gush-dan": "בגוש דן",
+  sharon: "בשרון",
+  "south-center": "בדרום המרכז",
+};
+
+export const cityTemplate = {
+  clusterTitle: (inRegion: string, count: number) =>
+    count === 1 ? `עיר נוספת ${inRegion}` : `ערים נוספות ${inRegion}`,
 } as const;
 
 /**
@@ -703,4 +1076,17 @@ export const notFoundContent = {
   intro:
     "הכתובת שהגעתם אליה לא קיימת — ייתכן שהיא הוסרה או שנפלה טעות בהקלדה. אם יש נזילה עכשיו, מהיר יותר פשוט להתקשר.",
   linksHeading: "אולי חיפשתם",
+} as const;
+
+/** Headings of the guide page that are not part of any one guide (app/blog/[slug]/page.tsx). */
+export const articleTemplate = {
+  moreGuidesTitle: "מדריכים נוספים בנושא",
+} as const;
+
+/**
+ * /faq/ — the heading over the list. Without it the page went from its <h1> straight to the
+ * accordion's <h3> questions, the one skipped heading level on the site.
+ */
+export const faqPageContent = {
+  listTitle: "שאלות נפוצות על איטום גגות",
 } as const;

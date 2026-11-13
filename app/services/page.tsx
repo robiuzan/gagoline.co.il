@@ -22,6 +22,7 @@ export default function ServicesPage() {
         title="השירותים שלנו"
         subtitle="פתרון איטום לכל סוג של גג ובעיה — מאיתור נזילות ועד איטום מלא, עם אחריות בכתב."
         crumbs={[{ label: "בית", href: "/" }, { label: "השירותים שלנו" }]}
+        trust
       />
 
       <Section tone="white">
@@ -82,6 +83,18 @@ export default function ServicesPage() {
               כך נקבע המחיר
             </Link>{" "}
             ומה כדאי לבדוק לפני שמזמינים ביקור.
+          </p>
+          {/* The service hub's link to the area hub (docs/link-graph.md §2 requires the edge;
+              measured 2026-11-13, this page linked no location page and not /areas/ in its body). */}
+          <p className="mt-3 text-sm text-gray-600">
+            {servicesContent.areasLead}
+            <Link
+              href="/areas/"
+              className="font-medium text-secondary-600 underline underline-offset-2"
+            >
+              {servicesContent.areasLinkLabel}
+            </Link>
+            {servicesContent.areasTail}
           </p>
         </div>
       </Section>

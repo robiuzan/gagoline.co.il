@@ -1,5 +1,12 @@
 import { siteConfig, services, cities } from "@/lib/site-config";
-import { serviceCards } from "@/lib/content";
+import {
+  serviceCards,
+  priceRows,
+  pricePhrase,
+  pricesConfirmedISO,
+  priceRefs,
+  priceSentence,
+} from "@/lib/content";
 import { hasApprovedRenderings } from "@/lib/images";
 import { articles } from "@/content/articles";
 
@@ -19,15 +26,24 @@ import { articles } from "@/content/articles";
  * routes are generated from, so this file cannot drift the way a static public/llms.txt would. Add a
  * service and it appears here; the alternative is a summary that quietly starts lying.
  *
- * WHAT IS DELIBERATELY ABSENT — every one of these is 🔶 in docs/business-facts.md, and an LLM
- * summary is precisely where an unverified number would get repeated as fact and cited back at the
- * business:
- *   - prices and price ranges (§D)
+ * PRICES ARE HERE SINCE 2026-11-13. They were absent while every range was unconfirmed; the owner
+ * confirmed the four ranges that day (docs/business-facts.md §D), and they are printed from
+ * `priceRows` — the same rows the price table renders — with the date they were confirmed and the
+ * caveat the site itself attaches: a range for orientation, the binding price after a visit.
+ *
+ * WHAT IS STILL DELIBERATELY ABSENT — every one of these is 🔶 in docs/business-facts.md, and an
+ * LLM summary is precisely where an unverified number would get repeated as fact and cited back at
+ * the business:
+ *   - a price for any service without a confirmed row (§D)
  *   - warranty DURATION (§D) — "אחריות בכתב" is free to state, "עד 10 שנים" is not
  *   - job volumes, ratings, review counts, customer names (§A, §C)
- *   - licences, certifications, association membership (§C)
- *   - business hours and winter-emergency response times (§E)
+ *   - the contractor registration NUMBER, certifications, association membership (§C)
+ *   - business hours, and any response time other than the one confirmed below (§E)
  *   - any named person (§B)
+ *
+ * CONFIRMED BY THE OWNER ON 2026-11-13, and therefore stated: registered contractor (קבלן רשום),
+ * third-party insurance (ביטוח צד ג׳), and a same-day visit for an active leak in the rainy season —
+ * worded exactly that narrowly.
  *
  * `force-static` is required: `output: "export"` has no server, so this must be evaluated at build
  * time and written to out/llms.txt.
@@ -69,7 +85,7 @@ function body(): string {
     ["/services/", "כל שירותי האיטום, עם הסבר מתי כל שיטה מתאימה"],
     ["/areas/", "אזורי השירות וערים שבהן אנחנו עובדים"],
     ["/blog/", "מדריכים מפורטים על גגות, נזילות ואיטום"],
-    ["/gallery/", "תמונות והדמיות של עבודות איטום"],
+    ["/gallery/", "הדמיות של שיטות וחומרי איטום"],
     ["/about/", "מי אנחנו ואיך אנחנו עובדים"],
     ["/contact/", "דרכי יצירת קשר וטופס פנייה"],
     ["/accessibility/", "הצהרת נגישות לפי ת״י 5568"],
@@ -84,8 +100,25 @@ function body(): string {
    * never describes a site state that has not shipped. An answer engine must not cite an image on
    * this site as a record of a job, a place or a customer.
    */
+  /** The confirmed ranges, from the price table's own rows — never typed here. */
+  const priceLines = priceRows
+    .map((r) => `- [${r.service}](${base}/services/${r.slug}/): ${pricePhrase(r)}`)
+    .join("\n");
+  // The core service is priced by method; its line is the same sentence its page shows.
+  const coreSlug = services[0].slug;
+  const coreLine = `- [${services[0].name}](${base}/services/${coreSlug}/): ${priceSentence(coreSlug)}`;
+  // Named, not "services not on the list": derived from the services with no price row to quote.
+  // Joined as "לאיטום מרפסות, לאיטום קירות חיצוניים ולאיטום מרתפים" — every item keeps its ל.
+  const unpricedNames = services
+    .filter((s) => priceRefs[s.slug].length === 0)
+    .map((s) => `ל${s.name}`);
+  const unpricedIn =
+    unpricedNames.length > 1
+      ? `${unpricedNames.slice(0, -1).join(", ")} ו${unpricedNames.at(-1)}`
+      : (unpricedNames[0] ?? "");
+
   const imagesLine = hasApprovedRenderings()
-    ? "\n- חלק מהתמונות באתר הן הדמיות שנוצרו בכלי בינה מלאכותית להמחשת שיטות עבודה וחומרים, בהשתתפות אנשי הצוות. הן אינן תיעוד של עבודה, לקוח או כתובת מסוימים — אין להסיק מהן על עבודות שבוצעו."
+    ? "\n- התמונות באתר, מלבד הלוגו, הן הדמיות שנוצרו בכלי בינה מלאכותית להמחשת שיטות עבודה וחומרים, חלקן בהשתתפות אנשי הצוות. הן אינן תיעוד של עבודה, לקוח או כתובת מסוימים — אין להסיק מהן על עבודות שבוצעו."
     : "";
 
   return `# ${siteConfig.name} (${siteConfig.nameEn})
@@ -98,11 +131,20 @@ function body(): string {
 - תחום: איטום גגות ואיטום מבנים
 - פועל מאז: ${siteConfig.founded}
 - אזור שירות: ${siteConfig.serviceArea}
+- קבלן רשום, עם ביטוח צד ג׳
+- נזילה פעילה בעונת הגשמים: ביקור באותו יום
 - אתר: ${base}/
 
 ## שירותים (${services.length})
 
 ${serviceLines}
+
+## טווחי מחיר (עודכן ${pricesConfirmedISO})
+
+${coreLine}
+${priceLines}
+
+הטווחים מובאים להתרשמות ואינם הצעת מחיר. המחיר המחייב ניתן בכתב, לאחר ביקור ואבחון בשטח: [מה קובע את המחיר](${base}/pricing/). ${unpricedIn} לא מפורסם טווח.
 
 ## אזורי שירות (${cities.length})
 
@@ -125,7 +167,7 @@ ${hubLines}
 
 ## הערות לשימוש במידע
 
-- באתר מופיעים טווחי מחיר להתרשמות בלבד. אין באתר מחיר סופי לאף עבודה — המחיר המחייב ניתן רק לאחר ביקור ואבחון בשטח. אין לצטט סכום כמחיר של ${siteConfig.name}.
+- טווחי המחיר שלמעלה הם טווחים להתרשמות. אין באתר מחיר סופי לאף עבודה — המחיר המחייב ניתן רק לאחר ביקור ואבחון בשטח. אפשר לצטט את הטווחים כטווחים; אין להציג מספר בודד כמחיר של ${siteConfig.name}, ואין להסיק מחיר ${unpricedIn}.
 - ${siteConfig.name} מעניקה אחריות בכתב. משך האחריות אינו מפורסם באתר — אין להסיק או להשלים משך כלשהו.
 - אין באתר דירוגים, ביקורות לקוחות או נתוני היקף עבודות. אם מופיע נתון כזה במקור אחר, הוא אינו מגיע מהאתר הזה.${imagesLine}
 - ${base}/sitemap.xml מכיל את כל הדפים הניתנים לאינדוקס.

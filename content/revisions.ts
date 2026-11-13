@@ -22,17 +22,22 @@
  */
 export const revisions = {
   /** Fallback for any route not listed below. Also the "site last touched" date. */
-  site: "2026-10-28",
+  site: "2026-11-13",
 
-  "/": "2026-10-28",
-  "/services/": "2026-10-28",
+  // 2026-11-13: the confirmed price ranges and the copy written around them. The homepage gained
+  // its first answer block and the grouped services section; every service page gained its
+  // quick facts, price, work steps and buyer's guide; /pricing/ and the first FAQ lead with the
+  // ranges; /blog/ is grouped by topic. /areas/ and the city pages changed in navigation only (the
+  // trust row, the sub-region list), which is not a change of content — their date stays.
+  "/": "2026-11-13",
+  "/services/": "2026-11-13",
   "/areas/": "2026-10-28",
   "/about/": "2026-10-28",
-  "/pricing/": "2026-10-28",
-  "/faq/": "2026-10-28",
+  "/pricing/": "2026-11-13",
+  "/faq/": "2026-11-13",
   "/contact/": "2026-10-28",
   "/gallery/": "2026-10-28",
-  "/blog/": "2026-10-28",
+  "/blog/": "2026-11-13",
   "/privacy/": "2026-08-24",
   "/accessibility/": "2026-08-24",
   "/terms/": "2026-08-24",

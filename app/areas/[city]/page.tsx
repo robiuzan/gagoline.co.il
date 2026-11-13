@@ -5,13 +5,15 @@ import { ChevronLeft, MapPin, MessageCircle, Phone } from "lucide-react";
 import { serviceJsonLd, faqJsonLd, jsonLdScript } from "@ishub/site-kit/seo";
 import {
   cities,
+  citiesInRegion,
+  inCity,
   manifest,
   siteConfig,
   telHref,
   whatsappHref,
   type CitySlug,
 } from "@/lib/site-config";
-import { serviceCards } from "@/lib/content";
+import { cityTemplate, regionIn, serviceCards } from "@/lib/content";
 import { imageFor } from "@/lib/images";
 import { cityDepth } from "@/lib/city-depth";
 import { articlesForCity } from "@/content/articles";
@@ -31,9 +33,19 @@ export function generateStaticParams(): { city: CitySlug }[] {
  * instead of one template with a name swapped in. Capped rather than truncated mid-word.
  */
 function metaDescription(citySlug: CitySlug): string {
-  const first = cityDepth[citySlug].answerA.split(". ")[0] ?? "";
-  const tail = " איטום גגות מקצועי, אבחון מקור הנזילה ואחריות בכתב.";
-  return `${first.replace(/[.,]$/, "")}.${tail}`;
+  const first = (cityDepth[citySlug].answerA.split(". ")[0] ?? "").replace(/[.,]$/, "");
+  // The longest closing clause that keeps the description within 160 characters. With the one
+  // fixed tail, eight cities ran to 176–193 characters and were cut mid-sentence in results.
+  const tails = [
+    " איטום גגות מקצועי, אבחון מקור הנזילה ואחריות בכתב.",
+    " איטום גגות עם אחריות בכתב.",
+    "",
+  ];
+  for (const tail of tails) {
+    const description = `${first}.${tail}`;
+    if (description.length <= 160) return description;
+  }
+  return `${first}.`;
 }
 
 export function generateMetadata({ params }: { params: { city: string } }): Metadata {
@@ -62,6 +74,16 @@ export default function AreaPage({ params }: { params: { city: string } }) {
   const nearby = depth.nearby
     .map((slug) => cities.find((c) => c.slug === slug))
     .filter((c): c is (typeof cities)[number] => Boolean(c));
+  /**
+   * The rest of this city's sub-region — every city in it except this one and the `nearby` ones
+   * already shown as cards, so no city is linked twice on the page. Measured before this: each
+   * city page linked 4 of its 22 siblings in its body, and the only complete list was the footer.
+   * It is navigation, not copy: it adds no unique words and plays no part in the doorway test.
+   */
+  const nearbySlugs = new Set<string>(depth.nearby);
+  const regionRest = citiesInRegion(city.region).filter(
+    (c) => c.slug !== city.slug && !nearbySlugs.has(c.slug),
+  );
 
   /**
    * The two city slots (contract §2): `main` under the answer block — technicians on a roof typical
@@ -106,6 +128,7 @@ export default function AreaPage({ params }: { params: { city: string } }) {
           { label: "אזורי שירות", href: "/areas/" },
           { label: city.name },
         ]}
+        trust
       />
 
       <Section tone="white">
@@ -255,13 +278,38 @@ export default function AreaPage({ params }: { params: { city: string } }) {
                 >
                   <span className="flex items-center gap-2">
                     <MapPin className="h-4 w-4 shrink-0 text-gray-400" aria-hidden />
-                    איטום גגות ב{c.name}
+                    איטום גגות {inCity(c)}
                   </span>
                   <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden />
                 </Link>
               </li>
             ))}
           </ul>
+
+          {regionRest.length > 0 && (
+            <>
+              <h3 className="mt-8 font-heading text-base font-bold text-primary">
+                {cityTemplate.clusterTitle(regionIn[city.region], regionRest.length)}
+              </h3>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {regionRest.map((c) => (
+                  <li key={c.slug}>
+                    <Link
+                      href={`/areas/${c.slug}/`}
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-gray-200 bg-white px-4 text-sm font-medium text-gray-700 hover:border-secondary hover:text-secondary-600"
+                    >
+                      <MapPin
+                        className="h-3.5 w-3.5 shrink-0 text-gray-400"
+                        aria-hidden
+                      />
+                      איטום גגות {inCity(c)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+
           <p className="mt-4 text-sm text-gray-600">
             <Link
               href="/areas/"
