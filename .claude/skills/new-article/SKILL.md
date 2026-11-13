@@ -16,14 +16,16 @@ description: Publish a Hebrew knowledge-hub article under /blog/[slug]/ — the 
 >   why). No person is named until docs/business-facts.md §B is answered.
 > - **A guide cannot ship without two approved images.** The images gate fails the build on a
 >   content page with fewer (`gates.minPerContentPage` in the manifest). So a new guide is written
->   into `content/articles/pending/` first — typechecked, no route — and published only after the
+>   into `content/articles/` WITHOUT registering it in `index.ts` — typechecked, no route, and visible to
+>   the image toolkit, which scans that folder — and is registered only after the
 >   page-images pipeline has run for its `lead` and `mid` slots (skill `page-images-pipeline`,
 >   which needs the owner's yes). Each pending file's header lists the publishing steps.
 > - Registering a guide means two edits in `content/articles/index.ts`: the `articles` array and a
 >   topic cluster in `clusters`. The module throws at build time if a guide is in no cluster.
 > - Every guide links its related services and one or two cities **in copy**, and one other guide.
 >   `relatedServices` / `relatedCities` generate the links back from those pages.
-> - Six guides are waiting in `pending/` (2026-11-13). Check there before writing a new topic.
+> - Six guides are written and unregistered (2026-11-13): compare the files in `content/articles/`
+>   with the `articles` array in `index.ts` before writing a new topic.
 
 `/blog/` exists as a **stub** — `app/blog/page.tsx` renders "תכני הבלוג בדרך 🔶" and sits in the
 sitemap, indexable. So the first decision is not what to write; it is whether the hub ships at all.

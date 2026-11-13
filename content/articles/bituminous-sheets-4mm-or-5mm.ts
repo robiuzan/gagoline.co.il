@@ -1,4 +1,4 @@
-import type { Article } from "../types";
+import type { Article } from "./types";
 
 /**
  * PENDING — written 2026-11-13, NOT published.

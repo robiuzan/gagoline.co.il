@@ -170,7 +170,7 @@ curl -sS -o /dev/null -w "%{http_code} -> %{redirect_url}\n" https://www.gagolin
 
 Expect `301 -> https://gagoline.co.il/`.
 
-### `gagoline.pages.dev`: still a second copy — fixed in the repo, live with the next deploy
+### `gagoline.pages.dev`: noindex — verified live 2026-11-13 (deploy `4c49eb8c`)
 
 **Measured live 2026-11-13:** `https://gagoline.pages.dev/` answers **200 with the full site and no
 `X-Robots-Tag`**. Every page's canonical points at the apex, which asks a crawler to prefer

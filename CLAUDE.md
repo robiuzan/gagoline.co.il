@@ -153,7 +153,8 @@ lib/
 content/
   articles/        # the 8 guides (typed blocks, incl. { kind: "figure" } and { kind: "prices" });
                    #   index.ts registers them and groups them into topic clusters
-  articles/pending/ # written, NOT published: no route until registered — each needs 2 approved images (§14)
+                   #   a guide file NOT registered in index.ts is written but unpublished (no route) —
+                   #   it waits there for its 2 approved images (§14); the image toolkit finds it in this folder
   images/          # plan.json — authored slot plan · manifest.json — toolkit-written, never hand-edited
   live/            # live-surface registers (§13)
   revisions.ts     # per-section lastModified

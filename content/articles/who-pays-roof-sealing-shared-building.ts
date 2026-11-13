@@ -1,17 +1,14 @@
-import type { Article } from "../types";
+import type { Article } from "./types";
 
 /**
- * PENDING — written 2026-11-13, NOT published.
+ * WRITTEN 2026-11-13, NOT PUBLISHED — it is not registered in content/articles/index.ts, so it has
+ * no route, no sitemap entry and no link pointing at it. It sits in this folder (not in a
+ * subfolder) because the Media Studio image toolkit discovers guides here, and its two images are
+ * being made first: the images gate fails the build on a content page with fewer than two
+ * (manifest `gates.minPerContentPage`).
  *
- * This guide is not registered in content/articles/index.ts, so it has no route, no sitemap entry
- * and no link pointing at it. It waits here for one reason: the images gate requires two approved
- * images on every content page (manifest `gates.minPerContentPage`, checked in postbuild), and a
- * new guide has none until the page-images pipeline has run — which needs the owner's yes.
- *
- * TO PUBLISH: move the file up one folder (the import above becomes "./types"), set both dates to
- * the publishing day, register it in index.ts (the `articles` array AND a cluster — intended
- * cluster: a new cluster: shared buildings, responsibility and the law), add its `lead` and `mid` slots to content/images/plan.json, run the
- * pipeline in the page-images-pipeline skill, then `npm run gate`.
+ * TO PUBLISH, after its `lead` and `mid` images are approved and installed: set both dates to the
+ * publishing day, register it in index.ts (the `articles` array AND a cluster), then `npm run gate`.
  */
 export const article: Article = {
   slug: "who-pays-roof-sealing-shared-building",

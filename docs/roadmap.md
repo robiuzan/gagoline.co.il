@@ -279,7 +279,7 @@ pro.co.il, d.co.il, shiplus) far more than on any contractor's own site.
 | Duplicate host                           | A `noindex` header rule for the `pages.dev` hostnames (`public/_headers`)                                                                                          |
 | Structured data                          | `OfferCatalog` on `/pricing/` and `Offer` on the four priced services, from `priceRows`                                                                            |
 
-### 5.3 Six guides written and waiting — `content/articles/pending/`
+### 5.3 Six guides written and waiting — in `content/articles/`, not registered in `index.ts`
 
 Not published: each needs two approved images before the build will pass (CLAUDE.md §14), and that
 needs the owner's yes to roughly twelve renderings.
