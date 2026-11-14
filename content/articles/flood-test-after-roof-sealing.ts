@@ -1,22 +1,17 @@
 import type { Article } from "./types";
 
 /**
- * WRITTEN 2026-11-13, NOT PUBLISHED — it is not registered in content/articles/index.ts, so it has
- * no route, no sitemap entry and no link pointing at it. It sits in this folder (not in a
- * subfolder) because the Media Studio image toolkit discovers guides here, and its two images are
- * being made first: the images gate fails the build on a content page with fewer than two
- * (manifest `gates.minPerContentPage`).
- *
- * TO PUBLISH, after its `lead` and `mid` images are approved and installed: set both dates to the
- * publishing day, register it in index.ts (the `articles` array AND a cluster), then `npm run gate`.
+ * Written 2026-11-13 and registered in content/articles/index.ts the same day, once its `lead` and
+ * `mid` images were rendered (CLAUDE.md §14). The images gate still requires both to be approved
+ * and installed before a build that includes this guide can ship.
  */
 export const article: Article = {
   slug: "flood-test-after-roof-sealing",
   title: "מה זו בדיקת הצפה אחרי איטום — ואיך יודעים שהיא נעשתה כמו שצריך?",
   description:
     "בדיקת הצפה אחרי איטום — סוגרים נקזים, מציפים את הגג וממתינים: מה היא מוכיחה, אילו גגות אי אפשר להציף, שלבי הביצוע ומה לדרוש בכתב כדי לדעת שנעשתה.",
-  datePublished: "2026-11-13",
-  dateModified: "2026-11-13",
+  datePublished: "2026-11-14",
+  dateModified: "2026-11-14",
   relatedServices: ["leak-detection", "roof-sealing", "balcony-sealing"],
   relatedCities: ["givat-shmuel", "yehud"],
   // STANDARDS FACTS, verified at sii.org.il on 2026-11-13 — re-verify before rewording them:

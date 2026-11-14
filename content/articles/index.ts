@@ -18,8 +18,21 @@ import { article as sealTiledRoofWithoutLifting } from "./seal-tiled-roof-withou
 import { article as roofSealingBeforeWinter } from "./roof-sealing-before-winter";
 import { article as dampWallOrRoof } from "./damp-wall-or-roof";
 import { article as roofSealingCostByRoofType } from "./roof-sealing-cost-by-roof-type";
+import { article as activeLeakInWinter } from "./active-leak-in-winter";
+import { article as floodTestAfterRoofSealing } from "./flood-test-after-roof-sealing";
+import { article as spotRepairOrFullResealing } from "./spot-repair-or-full-resealing";
+import { article as whyTiledRoofLeaks } from "./why-tiled-roof-leaks";
+import { article as whoPaysRoofSealingSharedBuilding } from "./who-pays-roof-sealing-shared-building";
+import { article as bituminousSheets4mmOr5mm } from "./bituminous-sheets-4mm-or-5mm";
 
 export const articles: readonly Article[] = [
+  // Registered 2026-11-13, once their `lead` and `mid` images were rendered (CLAUDE.md §14).
+  activeLeakInWinter,
+  floodTestAfterRoofSealing,
+  spotRepairOrFullResealing,
+  whyTiledRoofLeaks,
+  whoPaysRoofSealingSharedBuilding,
+  bituminousSheets4mmOr5mm,
   roofSealingCostByRoofType,
   findRoofLeakSource,
   whyRoofSealingFailed,
@@ -57,7 +70,12 @@ export const clusters: readonly {
   {
     id: "diagnosis",
     title: "סימנים ואבחון — מאיפה המים באמת מגיעים",
-    slugs: ["find-roof-leak-source", "damp-wall-or-roof", "why-roof-sealing-failed"],
+    slugs: [
+      "find-roof-leak-source",
+      "damp-wall-or-roof",
+      "why-roof-sealing-failed",
+      "spot-repair-or-full-resealing",
+    ],
   },
   {
     id: "methods",
@@ -65,8 +83,14 @@ export const clusters: readonly {
     slugs: [
       "tarring-vs-bituminous-sheets",
       "seal-tiled-roof-without-lifting",
+      "why-tiled-roof-leaks",
       "how-long-roof-sealing-lasts",
     ],
+  },
+  {
+    id: "checks",
+    title: "בדיקת העבודה וההצעה — איך יודעים שהאיטום נעשה נכון",
+    slugs: ["flood-test-after-roof-sealing", "bituminous-sheets-4mm-or-5mm"],
   },
   {
     id: "cost",
@@ -74,9 +98,14 @@ export const clusters: readonly {
     slugs: ["roof-sealing-cost-by-roof-type"],
   },
   {
+    id: "shared",
+    title: "בניין משותף — מי אחראי ומי משלם",
+    slugs: ["who-pays-roof-sealing-shared-building"],
+  },
+  {
     id: "season",
     title: "עונות ותחזוקה",
-    slugs: ["roof-sealing-before-winter"],
+    slugs: ["active-leak-in-winter", "roof-sealing-before-winter"],
   },
 ];
 

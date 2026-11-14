@@ -1,17 +1,9 @@
 import type { Article } from "./types";
 
 /**
- * PENDING — written 2026-11-13, NOT published.
- *
- * This guide is not registered in content/articles/index.ts, so it has no route, no sitemap entry
- * and no link pointing at it. It waits here for one reason: the images gate requires two approved
- * images on every content page (manifest `gates.minPerContentPage`, checked in postbuild), and a
- * new guide has none until the page-images pipeline has run — which needs the owner's yes.
- *
- * TO PUBLISH: move the file up one folder (the import above becomes "./types"), set both dates to
- * the publishing day, register it in index.ts (the `articles` array AND a cluster — intended
- * cluster: a new cluster: checking the work and the contractor), add its `lead` and `mid` slots to content/images/plan.json, run the
- * pipeline in the page-images-pipeline skill, then `npm run gate`.
+ * Written 2026-11-13 and registered in content/articles/index.ts the same day, once its `lead` and
+ * `mid` images were rendered (CLAUDE.md §14). The images gate still requires both to be approved
+ * and installed before a build that includes this guide can ship.
  */
 // STANDARDS FACTS — each read on 2026-11-13 on the Standards Institution's catalogue page
 // (sii.org.il), which publishes a standard's title and scope, not its clauses:
@@ -44,8 +36,8 @@ export const article: Article = {
   title: "יריעות ביטומניות 4 מ״מ או 5 מ״מ — מה ההבדל ומה לבקש בהצעת המחיר?",
   description:
     "יריעה ביטומנית של 5 מ״מ עמידה יותר בשמש ובדריכה, אבל ההלחמה והפרטים מכריעים: מתי בוחרים 4 או 5 מ״מ, איך בודקים מה הונח על הגג ומה לדרוש בכתב בהצעת המחיר.",
-  datePublished: "2026-11-13",
-  dateModified: "2026-11-13",
+  datePublished: "2026-11-14",
+  dateModified: "2026-11-14",
   relatedServices: ["bituminous-sheets", "roof-sealing", "roof-tarring"],
   relatedCities: ["givat-shmuel", "kiryat-ono"],
   blocks: [

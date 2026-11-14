@@ -5,7 +5,7 @@
     "minPerContentPage": 2,
     "maxImageBytes": 262144,
     "maxPageImageBytes": 921600,
-    "maxTotalBytes": 20971520
+    "maxTotalBytes": 25165824
   },
   "images": [
     {
@@ -8386,6 +8386,955 @@
         "height": 480,
         "bytes": 41062,
         "sha256": "e95e14dfcb01c13ddcf5e50aa40162ba209d3dbc6c0b02c2db900948f23e27c6"
+      }
+    },
+    {
+      "id": "blog-active-leak-in-winter-lead",
+      "file": "blog/ceiling-drip-bucket-towel-rain-window-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 69326,
+      "sha256": "3eec54b052608fac5d2d04f5b186826b0aec467b634563929055f8739b1a794a",
+      "sizeClass": "half",
+      "alt": "כתם רטיבות חום עם טבעות על תקרה לבנה, טיפה נופלת מהמרכז לדלי שעומד על מגבת, ספה עטופה בניילון וחלון רטוב מגשם ברקע.",
+      "caption": "באיתור נזילה מכסים את הרהיטים וקוראים את הכתם בתקרה לפני שנוגעים בגג. סימון קו המתאר בעפרון עוזר לעקוב אחר התפשטות הרטיבות.",
+      "altEn": "Wide view of a living room: a ringed damp stain on the ceiling drips into a bucket on a towel, a sofa under plastic sheeting, a rain-streaked window behind.",
+      "thumb": {
+        "file": "blog/ceiling-drip-bucket-towel-rain-window-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 13310,
+        "sha256": "f93ec0b7f217dd9ffdc712cfec354ee8ee4a9bb1dfc73da5676b8981607bcd6d"
+      },
+      "placements": [
+        {
+          "route": "/blog/active-leak-in-winter/",
+          "slot": "lead",
+          "order": 1
+        },
+        {
+          "route": "/blog/",
+          "slot": "lead",
+          "order": 9
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "diagnosis",
+      "service": "leak-detection",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-13",
+        "prompt": "prompts/gagoline/blog-active-leak-in-winter-lead.md",
+        "promptSha": "c2e17150e0eb26cbecab76b66719ffb2c418135c6006ef6fc007bdde065b2c14",
+        "masterSha": "3910147c386e9e8954a62ece57e814ee9f7f643ae0c7cde9e9e83e64dcd78a53",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 17
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-13"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-13",
+          "note": "owner in chat 2026-11-13 (approve all 9 on the numbered contact sheet); entered by the agent, not a board click"
+        }
+      },
+      "approved": "2026-11-13 — owner, board 1a26a5f1",
+      "retired": null,
+      "phone": {
+        "file": "blog/ceiling-drip-bucket-towel-rain-window-01-w720.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 21280,
+        "sha256": "a0e05f1099285a58bbee8c857af7ed768cdd17722c89625db83706bca2c8f10e"
+      }
+    },
+    {
+      "id": "blog-spot-repair-or-full-resealing-mid",
+      "file": "blog/checking-old-sheet-bond-around-vent-pipe-chalk-outline-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 177562,
+      "sha256": "4d6930d1c3e4329f07c419758d6f3810834b45d9e09019b8437bee79d07506a3",
+      "sizeClass": "half",
+      "alt": "עובד כורע על גג שטוח מכוסה יריעות ביטומניות ישנות, כף ידו על היריעה ליד צינור חודר עם צווארון סדוק, ובידו השנייה גיר שסימן מלבן לבן סביבו.",
+      "caption": "לפני תיקון סביב צינור חודר בודקים בכף היד אם היריעה מסביב מודבקת וגמישה, ומסמנים בגיר מלבן סביב מקום הכשל.",
+      "altEn": "Worker kneeling on a flat bitumen roof, hand pressed on the sheet near a vent pipe with a split collar, chalking a white rectangle around it.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/blog/spot-repair-or-full-resealing/",
+          "slot": "mid",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "nissim"
+      ],
+      "phase": "diagnosis",
+      "service": "leak-detection",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-11-13",
+        "prompt": "prompts/gagoline/blog-spot-repair-or-full-resealing-mid.md",
+        "promptSha": "f3451289d338499f6bee389fde12fa8b73deb7cf5e4037401d4063363fcccfea",
+        "masterSha": "86590580ef6355d1007b65368ff631fa32d423b9cb0afc2cac608999111a9dfa",
+        "refs": [
+          "nissim-01",
+          "nissim-02",
+          "nissim-03"
+        ]
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 17
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "busy-corner",
+            "impossible",
+            "wrong-trade",
+            "scene-mismatch",
+            "busy-corner",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-11-13"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-13",
+          "note": "owner in chat 2026-11-13 (approve all 9 on the numbered contact sheet); entered by the agent, not a board click"
+        }
+      },
+      "approved": "2026-11-13 — owner, board 1a26a5f1",
+      "retired": null,
+      "phone": {
+        "file": "blog/checking-old-sheet-bond-around-vent-pipe-chalk-outline-01-w720.webp",
+        "width": 720,
+        "height": 480,
+        "bytes": 56808,
+        "sha256": "31fef4cc6586f08ac52bd04cb0e76b56d6e2ea985884e8d6849fb028898a9560"
+      }
+    },
+    {
+      "id": "blog-flood-test-after-roof-sealing-mid",
+      "file": "blog/flood-test-chalk-waterline-membrane-upstand-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 154600,
+      "sha256": "894e97b7f934695bffde6c499ce754a887e1fcb37f519ff8f34661bb5f6b14cc",
+      "sizeClass": "half",
+      "alt": "מים רדודים על יריעה ביטומנית אפורה בבסיס מעקה בטון, קו גיר לבן לאורך ההגבהה מעל פני המים ופרופיל סיום מתכת בראש הקיר, בשמש צהריים חזקה.",
+      "caption": "בבדיקת הצפה מסמנים בגיר את קו המים על ההגבהה, במקום שבו היריעה עולה על המעקה, כדי לעקוב אחרי מפלס המים ולבדוק את אזור הפרופיל והחיבורים.",
+      "altEn": "Still water on a grey mineral-surfaced membrane at a concrete parapet foot, a white chalk line at the waterline and a metal termination bar above.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/blog/flood-test-after-roof-sealing/",
+          "slot": "mid",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "diagnosis",
+      "service": "leak-detection",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-13",
+        "prompt": "prompts/gagoline/blog-flood-test-after-roof-sealing-mid.md",
+        "promptSha": "d8fe3d7a22842eea3da148e42d9cbd3c3b69063db8b3b8036de1dc9db51cda19",
+        "masterSha": "63aa6808f44c2f5caf17ce1d283294e2182527a20238d6b62e3cc229e432929b",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 17
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-13"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-13",
+          "note": "owner in chat 2026-11-13 (approve all 9 on the numbered contact sheet); entered by the agent, not a board click"
+        }
+      },
+      "approved": "2026-11-13 — owner, board 1a26a5f1",
+      "retired": null,
+      "phone": {
+        "file": "blog/flood-test-chalk-waterline-membrane-upstand-01-w720.webp",
+        "width": 720,
+        "height": 480,
+        "bytes": 42350,
+        "sha256": "33dcfa3503db793022e5b32ae05dfe66fcf90731e9c1c18b964a3b86473d9ab0"
+      }
+    },
+    {
+      "id": "blog-why-tiled-roof-leaks-lead",
+      "file": "blog/pitched-tile-roof-one-slipped-tile-near-ridge-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 189010,
+      "sha256": "6a4f04048af774aaf30c994c7fbf7b87896e67533e3177e831adeb72ab3d844a",
+      "sizeClass": "half",
+      "alt": "גג רעפים אדום עם רכס ועמק לבן באלכסון, דוד שמש עם קולטים על המדרון ופתח כהה בשורת הרעפים במקום רעף שזז, מצולם מעבר לגינה באור צהריים בהיר.",
+      "caption": "מבט על כל הגג מגובה מאפשר לעקוב אחר קווי הרכס והעמק ולבחון את שורות הרעפים לפני שמתקרבים לפרטים. כך מתחילים אבחון של גג רעפים.",
+      "altEn": "Red clay-tile hip roof with a metal valley, a solar water heater and one displaced tile, seen across a garden in clear midday light.",
+      "thumb": {
+        "file": "blog/pitched-tile-roof-one-slipped-tile-near-ridge-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 43592,
+        "sha256": "c0e45c11e5374610161a57f1cffd8368f9d805bb85c8cac41cc6150288ddb9b5"
+      },
+      "placements": [
+        {
+          "route": "/blog/why-tiled-roof-leaks/",
+          "slot": "lead",
+          "order": 1
+        },
+        {
+          "route": "/blog/",
+          "slot": "lead",
+          "order": 13
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "diagnosis",
+      "service": "roof-sealing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-13",
+        "prompt": "prompts/gagoline/blog-why-tiled-roof-leaks-lead.md",
+        "promptSha": "aa23bc03922d10e9f68980cef1c30270324972a70a89e712149afd5740d3ede8",
+        "masterSha": "d4db920a01fd714ad39914389ce0a08b0c8aaa7d4c1b282194cc29a7358a1e4e",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 17
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "season-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-13"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-13",
+          "note": "owner in chat 2026-11-13 (approve all 9 on the numbered contact sheet); entered by the agent, not a board click"
+        }
+      },
+      "approved": "2026-11-13 — owner, board 1a26a5f1",
+      "retired": null,
+      "phone": {
+        "file": "blog/pitched-tile-roof-one-slipped-tile-near-ridge-01-w720.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 72038,
+        "sha256": "35408f705e74da181159488a8486a801ac91a217a025e908cde565fca77757e7"
+      }
+    },
+    {
+      "id": "blog-who-pays-roof-sealing-shared-building-lead",
+      "file": "blog/shared-block-roof-row-of-solar-heaters-from-doorway-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 116186,
+      "sha256": "a19f769b33d5ad6a5ca3641c92a8935430f99db75c9275fcbaf88738e7118b6f",
+      "sizeClass": "half",
+      "alt": "גג שטוח מכוסה טלאי ציפוי בגוונים שונים של אפור, שורת דודי שמש עם קולטים על מעמדי פלדה חלודים, מזגן, דליים לבנים, רולר על מוט, מכונת שטיפה וגליל יריעה.",
+      "caption": "בגג משותף נראים דודי שמש, מזגנים וצנרת של כמה דירות, וכל מעמד וכל צינור הם נקודה שהאיטום צריך להקיף — עוד סיבה שאיטום גג משותף הוא עבודה של כל הבניין.",
+      "altEn": "Flat roof with patched grey coating, a row of solar water heaters on rusty stands, buckets, a roller on a pole and a rolled membrane.",
+      "thumb": {
+        "file": "blog/shared-block-roof-row-of-solar-heaters-from-doorway-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 22508,
+        "sha256": "0dfdc5a8aefa67713927925e72d6da9e5164c6ebbbe8635fc951d38308cce5d3"
+      },
+      "placements": [
+        {
+          "route": "/blog/who-pays-roof-sealing-shared-building/",
+          "slot": "lead",
+          "order": 1
+        },
+        {
+          "route": "/blog/",
+          "slot": "lead",
+          "order": 12
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "diagnosis",
+      "service": "roof-sealing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-13",
+        "prompt": "prompts/gagoline/blog-who-pays-roof-sealing-shared-building-lead.md",
+        "promptSha": "37322418a9fbdf2dbe851ec98d3563a7fb871b37b33894aff351b82f3f8c90bf",
+        "masterSha": "3683a04a8c27bece6e138330eb3ef67bc785fa56b61578b639d18b42c99a4e17",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 17
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "wrong-trade",
+            "impossible",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-11-13"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-13",
+          "note": "owner in chat 2026-11-13 (approve all 9 on the numbered contact sheet); entered by the agent, not a board click"
+        }
+      },
+      "approved": "2026-11-13 — owner, board 1a26a5f1",
+      "retired": null,
+      "phone": {
+        "file": "blog/shared-block-roof-row-of-solar-heaters-from-doorway-01-w720.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 34574,
+        "sha256": "acb150825ec0d388a1462896ff8e126d6a447c68700a45eadcc21f8372a7e41e"
+      }
+    },
+    {
+      "id": "blog-why-tiled-roof-leaks-mid",
+      "file": "blog/tile-roof-test-opening-torn-underlay-battens-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 142922,
+      "sha256": "0ababeaa970160f872c19bc97d7a438706c1d29b5a475c4bb8e2c57f2603cada",
+      "sizeClass": "half",
+      "alt": "פתח בדיקה בגג רעפים מלמעלה: רעפים מורמים מונחים על השורות שסביבו, ובפנים לטות עץ ויריעה ביטומנית יבשה עם סדק ומריחת איטום ישנה.",
+      "caption": "פתיחת רעפים נקודתית מאפשרת לראות את שכבת האיטום שמתחת ואת הלטות. כך בודקים את מצב היריעה והחיבורים לפני שמחליטים על שיטת התיקון.",
+      "altEn": "Top-down view of a clay tile roof with tiles lifted out around an opening that shows timber battens and brittle, cracked bitumen underlay.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/blog/why-tiled-roof-leaks/",
+          "slot": "mid",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "diagnosis",
+      "service": "roof-sealing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-13",
+        "prompt": "prompts/gagoline/blog-why-tiled-roof-leaks-mid.md",
+        "promptSha": "d9bb010fb63bd4a2080a6945b272511c4e7710c32c85bde8dd736a4463188dae",
+        "masterSha": "760b2726467eea71a25a051293e7b5c4863e90a9fd881c0c6765d05bfe03899b",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 17
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "wrong-trade",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-11-13"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-13",
+          "note": "owner in chat 2026-11-13 (approve all 9 on the numbered contact sheet); entered by the agent, not a board click"
+        }
+      },
+      "approved": "2026-11-13 — owner, board 1a26a5f1",
+      "retired": null,
+      "phone": {
+        "file": "blog/tile-roof-test-opening-torn-underlay-battens-01-w720.webp",
+        "width": 720,
+        "height": 480,
+        "bytes": 58066,
+        "sha256": "c1a3519e77f72fbf8619ca845a5e370d67efb00cc115c944da2592477b52de9a"
+      }
+    },
+    {
+      "id": "blog-who-pays-roof-sealing-shared-building-mid",
+      "file": "blog/top-floor-stairwell-ceiling-damp-patch-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 53732,
+      "sha256": "332c995c6faee026c4f721cbb7e32c28c0ffd25c27c2f14296d520e71f5fce99",
+      "sizeClass": "half",
+      "alt": "חדר מדרגות משותף מנקודת מבט נמוכה: מדרגות טרצו ומעקה פלדה צבוע מובילים אל כתם רטיבות חום בתקרה, שבו הצבע התקלף והטיח האפור נחשף.",
+      "caption": "כתם רטיבות בתקרת חדר מדרגות משותף הוא עניין של כל הבניין, ובדיקת המקור מתחילה בגג שמעליו.",
+      "altEn": "Looking up a shared stairwell with terrazzo steps and a green steel handrail toward a brown damp stain on the ceiling where paint is peeling.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/blog/who-pays-roof-sealing-shared-building/",
+          "slot": "mid",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "diagnosis",
+      "service": "roof-sealing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-13",
+        "prompt": "prompts/gagoline/blog-who-pays-roof-sealing-shared-building-mid.md",
+        "promptSha": "ae0046055642fba4d2fed36390ce6744611cd600ce3c3b30fa471050a76d30d7",
+        "masterSha": "a8319b5de987b9ef0318dbc2a95d3dc2884a82cc1a6b88ceabbb26fea55df84a",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 17
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-13"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-13",
+          "note": "owner in chat 2026-11-13 (approve all 9 on the numbered contact sheet); entered by the agent, not a board click"
+        }
+      },
+      "approved": "2026-11-13 — owner, board 1a26a5f1",
+      "retired": null,
+      "phone": {
+        "file": "blog/top-floor-stairwell-ceiling-damp-patch-01-w720.webp",
+        "width": 720,
+        "height": 480,
+        "bytes": 16972,
+        "sha256": "1af145a9520d99ef1e906089159bdcb57cdc8b6630219c40af3b8b26b33f3384"
+      }
+    },
+    {
+      "id": "blog-bituminous-sheets-4mm-or-5mm-mid",
+      "file": "blog/two-layer-membrane-staggered-laps-base-and-top-sheet-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 94884,
+      "sha256": "811860501670a367b9b36b5e872ee32fc641a8ba82bcde947d39cb302d6cdb1a",
+      "sizeClass": "half",
+      "alt": "גג שטוח עם יריעה ביטומנית שחורה בחזית ויריעה אפורה מעליה, גליל יריעה, רולר, בלון גז על עגלה ודוד שמש ליד המעקה באור צהריים חזק.",
+      "caption": "בשיטת שתי שכבות, החפיפות של היריעה העליונה מוסטות מאלה של היריעה התחתונה, כך שאין שתי חפיפות זו מעל זו. אחרי ההלחמה עוברים על כל חפיפה ברולר.",
+      "altEn": "Flat roof with a black bituminous base sheet in front, a grey top sheet beyond it, a roll of membrane, a seam roller, a gas cylinder and a solar water heater.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/blog/bituminous-sheets-4mm-or-5mm/",
+          "slot": "mid",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "in-progress",
+      "service": "bituminous-sheets",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-13",
+        "prompt": "prompts/gagoline/blog-bituminous-sheets-4mm-or-5mm-mid.md",
+        "promptSha": "9503d08d43d59054b5f83a4a64e1ced29f86b3af954a584d7fdd4e4545810d4e",
+        "masterSha": "ff10bfa5240b0f43436896c1f6fd56b6dc9bdb84fd31af4ab879fa83d69ef782",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 17
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "scene-mismatch",
+            "impossible",
+            "wrong-trade",
+            "impossible"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-11-13"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-13",
+          "note": "owner in chat 2026-11-13 (approve all 9 on the numbered contact sheet); entered by the agent, not a board click"
+        }
+      },
+      "approved": "2026-11-13 — owner, board 1a26a5f1",
+      "retired": null,
+      "phone": {
+        "file": "blog/two-layer-membrane-staggered-laps-base-and-top-sheet-01-w720.webp",
+        "width": 720,
+        "height": 480,
+        "bytes": 27842,
+        "sha256": "fccac85a380ca113dea2977e9e1f14317453884801b218d99dd2309afe5aa8f3"
+      }
+    },
+    {
+      "id": "blog-spot-repair-or-full-resealing-lead",
+      "file": "blog/welded-sheet-patch-around-drain-aged-membrane-roof-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 164740,
+      "sha256": "e1b66454dd8f3e3e9f4edb980dcd05e4c099e05c1be05b020bb8667a29c50181",
+      "sizeClass": "half",
+      "alt": "גג שטוח מכוסה יריעות ביטומניות ישנות ובמרכזו פתח ניקוז עם טלאי יריעה כהה וחדשה, ודודי שמש ומעקה ברקע באור צהריים חזק.",
+      "caption": "סביב פתח ניקוז מניחים טלאי יריעה שחורג מהצינור אל היריעה הישנה והיציבה, ומוודאים שלאורך כל קצה יוצא פס ביטומן רציף — סימן שהיריעה הולחמה עד הקצה.",
+      "altEn": "Flat roof with aged grey bitumen sheets and a darker new patch welded around a roof drain, with solar heaters and a parapet behind in harsh midday sun.",
+      "thumb": {
+        "file": "blog/welded-sheet-patch-around-drain-aged-membrane-roof-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 26382,
+        "sha256": "0fd7fd434338708f5265109fe73cf84a05472a19d8afa5e744910d6f93a194b7"
+      },
+      "placements": [
+        {
+          "route": "/blog/spot-repair-or-full-resealing/",
+          "slot": "lead",
+          "order": 1
+        },
+        {
+          "route": "/blog/",
+          "slot": "lead",
+          "order": 11
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "bituminous-sheets",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-13",
+        "prompt": "prompts/gagoline/blog-spot-repair-or-full-resealing-lead.md",
+        "promptSha": "cc1cd253c432a27a04907807ebffc88144683ff169677d4b28766188ecd0c426",
+        "masterSha": "1dae0bcfda8ad439bb6ef2919950b243716df2b118c27bffcb74ab8cea971b12",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 17
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "cluttered"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-13"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-13",
+          "note": "owner in chat 2026-11-13 (approve all 9 on the numbered contact sheet); entered by the agent, not a board click"
+        }
+      },
+      "approved": "2026-11-13 — owner, board 1a26a5f1",
+      "retired": null,
+      "phone": {
+        "file": "blog/welded-sheet-patch-around-drain-aged-membrane-roof-01-w720.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 46822,
+        "sha256": "e4114266073dcddff7abfc9e4dc9b0988258b4a835e1904d45ab79b6276846d5"
+      }
+    },
+    {
+      "id": "blog-active-leak-in-winter-mid",
+      "file": "blog/temporary-weighted-sheet-parapet-corner-wet-roof-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 119252,
+      "sha256": "47312547fe70fbe137c7ebb210c8476ac2aa5107f17fcd0742bf17bd92c8611f",
+      "sizeClass": "half",
+      "alt": "עובד כורע בפינת המעקה של גג שטוח רטוב ומניח בלוק בטון על יריעת ניילון שקופה שמכסה את הפינה, עם טיפות מים על הניילון.",
+      "caption": "בהפוגה בין גשמים אפשר לכסות את האזור החשוד ביריעת ניילון שמקובעת במשקולות — פתרון זמני שמצמצם את חדירת המים עד שהגג מתייבש ואפשר לאטום אותו.",
+      "altEn": "Worker kneeling in a flat roof parapet corner, placing a concrete block on clear polythene sheet beaded with water on damp concrete.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/blog/active-leak-in-winter/",
+          "slot": "mid",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "shimi"
+      ],
+      "phase": "in-progress",
+      "service": "leak-detection",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-11-13",
+        "prompt": "prompts/gagoline/blog-active-leak-in-winter-mid.md",
+        "promptSha": "9b0dfd8a1150cbeeb3b3e54722b0249a08964537201f4803e7edf440b7939911",
+        "masterSha": "7ce3e2c7b5b82bf6f313ea1766c062496bad6c77ba10f04fafb4ed03c84b286c",
+        "refs": [
+          "shimi-01",
+          "shimi-02",
+          "shimi-03"
+        ]
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 17
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "wrong-trade",
+            "scene-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-11-13"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-14",
+          "note": "owner in chat 2026-11-14 (approve all 3 on the numbered contact sheet; confirmed #1 is the consented technician); entered by the agent, not a board click"
+        }
+      },
+      "approved": "2026-11-14 — owner, board cc42b3d4",
+      "retired": null,
+      "phone": {
+        "file": "blog/temporary-weighted-sheet-parapet-corner-wet-roof-01-w720.webp",
+        "width": 720,
+        "height": 480,
+        "bytes": 34436,
+        "sha256": "a58e343f6250a8d260f753909bfef6ed60917a250b88fe30501cff89d3d99af0"
+      }
+    },
+    {
+      "id": "blog-bituminous-sheets-4mm-or-5mm-lead",
+      "file": "blog/two-membrane-rolls-side-by-side-one-fatter-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 89662,
+      "sha256": "e5b676fb01e8246d53b81dfbe1aaee5ddc94828445f45e67bdd9176f07958a1d",
+      "sizeClass": "half",
+      "alt": "שני גלילי יריעה ביטומנית שחורים וחשופים עומדים זקופים זה לצד זה על גג שטוח בגוון חום. הגליל השמאלי רחב יותר מהימני, ולפניהם סכין בעלת להב מעוקל.",
+      "caption": "יריעה עבה יותר מכילה יותר ביטומן, ולכן באותו אורך הגליל שלה עבה וכבד יותר — גם כשההבדל בעובי היריעה עצמה הוא מילימטר אחד.",
+      "altEn": "Two upright black bituminous membrane rolls on a primed flat roof, a hooked roofing knife on the slab in front, a cream parapet behind.",
+      "thumb": {
+        "file": "blog/two-membrane-rolls-side-by-side-one-fatter-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 14014,
+        "sha256": "b018d0bc5102b83bc7e634882c3486a35a6a4c0ff63a593ab4a7d80a0fdcac35"
+      },
+      "placements": [
+        {
+          "route": "/blog/bituminous-sheets-4mm-or-5mm/",
+          "slot": "lead",
+          "order": 1
+        },
+        {
+          "route": "/blog/",
+          "slot": "lead",
+          "order": 14
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "materials",
+      "service": "bituminous-sheets",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-13",
+        "prompt": "prompts/gagoline/blog-bituminous-sheets-4mm-or-5mm-lead.md",
+        "promptSha": "4a3fee67f60b42c8e994b4ba31e97a2a1953f522574f5eac801218d19f95d640",
+        "masterSha": "3fbc293ffe2c2756f4adf4a76680d10db2a68e42285d8eda5d6df643f797dd4f",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 17
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-11-13"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-14",
+          "note": "owner in chat 2026-11-14 (approve all 3 on the numbered contact sheet); entered by the agent, not a board click"
+        }
+      },
+      "approved": "2026-11-14 — owner, board cc42b3d4",
+      "retired": null,
+      "phone": {
+        "file": "blog/two-membrane-rolls-side-by-side-one-fatter-01-w720.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 22890,
+        "sha256": "4bf67dc94aa231b2678598c0cdeffaabc5fcf7ea51dd8a9450d184d0ef7cb2fa"
+      }
+    },
+    {
+      "id": "blog-flood-test-after-roof-sealing-lead",
+      "file": "blog/new-membrane-roof-full-flood-test-plugged-drain-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 150578,
+      "sha256": "9b605d499360298fad0a0d2df62843cd72b66f2e55a9dfeb3b8adb550bfcc0c1",
+      "sizeClass": "half",
+      "alt": "גג שטוח מוצף במים רדודים בבדיקת הצפה, עם פתח ניקוז סגור בפקק גומי שחור, דודי שמש על מסגרות ברזל וצינור גינה ירוק לאורך המעקה.",
+      "caption": "בבדיקת הצפה הגג כולו מכוסה בשכבת מים דקה והנקז סגור בפקק זמני — ואת שעת ההתחלה, הסיום וגובה המים רושמים כבר על הגג.",
+      "altEn": "Flat roof under a flood test with shallow still water, a black rubber plug in the drain, solar heaters on steel frames and a green hose along the parapet.",
+      "thumb": {
+        "file": "blog/new-membrane-roof-full-flood-test-plugged-drain-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 21972,
+        "sha256": "0f09c1facddf2b46e179f7d01d5c117f0ffbd3276efa85d76d941ade381f4ce5"
+      },
+      "placements": [
+        {
+          "route": "/blog/flood-test-after-roof-sealing/",
+          "slot": "lead",
+          "order": 1
+        },
+        {
+          "route": "/blog/",
+          "slot": "lead",
+          "order": 10
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "leak-detection",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-11-13",
+        "prompt": "prompts/gagoline/blog-flood-test-after-roof-sealing-lead.md",
+        "promptSha": "cc43e7cc230decf327074f4d8ab4ae90475f5bc61af2d01b473974e49eabd9e6",
+        "masterSha": "d009754a4a55d9354d2e93e71184188017e53f3d99c4ff9739b116ea880f7504",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 17
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "near-duplicate-note",
+            "impossible",
+            "scene-mismatch",
+            "wrong-trade",
+            "season-mismatch"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-11-13"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-11-14",
+          "note": "owner in chat 2026-11-14 (approve all 3 on the numbered contact sheet; confirmed #1 is the consented technician); entered by the agent, not a board click"
+        }
+      },
+      "approved": "2026-11-14 — owner, board cc42b3d4",
+      "retired": null,
+      "phone": {
+        "file": "blog/new-membrane-roof-full-flood-test-plugged-drain-01-w720.webp",
+        "width": 720,
+        "height": 540,
+        "bytes": 34882,
+        "sha256": "8a45cb0ea78a9a5cf4757dd597d2d85feac13a97e6bdf7a9c01761e08b1cd1b5"
       }
     }
   ]

@@ -271,7 +271,7 @@ library). It fails the build on:
   first content image;
 - a `/images/` path inside any `application/ld+json` or `og:image`;
 - a missing disclosure marker (`footer` on every page, `gallery`, `about`);
-- `out/images` over 20 MB in total; a file shared between two `/areas/*` pages.
+- `out/images` over 24 MB in total (`gates.maxTotalBytes`; 20 MB until the owner raised it on 2026-11-13); a file shared between two `/areas/*` pages.
 
 It prints a per-route coverage table. **What no script checks:** whether the scene is plausible,
 whether the trade kit is right, whether the face is the consented person, whether the frame looks

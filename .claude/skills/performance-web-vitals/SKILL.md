@@ -12,7 +12,7 @@ Static HTML on Cloudflare Pages — TTFB and edge caching are already good, and 
 
 No JS bundle over 1 MB; `out/` was 4.9 MB before images and 12 MB on 2026-10-18 with the carried
 `_next/static` chunks (`keep-previous-assets`), and it grows by the approved images — `out/images` is
-capped at 20 MB by the gate. Sibling fleet sites have shipped ~14 MB of dev-only chunks per deploy (a
+capped at 24 MB by the gate (20 MB until 2026-11-13). Sibling fleet sites have shipped ~14 MB of dev-only chunks per deploy (a
 polluted `.next/` surviving into the export); this repo does not. Keep it that way by running
 `rm -rf .next out` before a release build — the fix is clearing `.next`, never deleting files out of
 `out/`, and **never deleting a file under `public/images/`** (CLAUDE.md §14).
@@ -73,7 +73,7 @@ image renders through `components/ui/Figure.tsx` over the kit's `SiteImage` in a
   image with no `srcset`, because it looks right and does nothing;
 - byte budgets, enforced by `scripts/images/check-images-out.mjs`: `large` (1600 long edge), `half`
   and `tile` (1200) each ≤ 256 KB, `thumb` (480) ≤ 45 KB, the phone copy (720) ≤ 120 KB, ≤ 900 KB of
-  images per page, ≤ 20 MB under `out/images` (phone copies included; 18.3 MB on 2026-11-01, so the
+  images per page, ≤ 24 MB under `out/images` (phone copies included; raised from 20 MB by the owner in chat on 2026-11-13, when the six-guide batch reached ~21 MB with the retired files still kept; 18.3 MB on 2026-11-01, so the
   next large batch needs a decision on this cap); WebP q80 from the toolkit, q76 for phone copies;
 - **never delete or rename a published file** — a replacement is a new slug plus a `retired` date
   (CLAUDE.md §14). The imgquarry/`srcsetFor` route (real width variants against the media host) stays
@@ -104,7 +104,7 @@ a service page and a location page, not just the homepage.
 - [ ] LCP element identified per route type (hero text on phones; the first figure or the home strip on desktop).
 - [ ] Nothing eager and heavy above the first paint: the header logo stays the small `_h120` file, the footer logo stays lazy.
 - [ ] Exactly one `priority` / `fetchpriority="high"` image per page, and it is the first content image.
-- [ ] Every image inside its byte budget; `out/images` ≤ 20 MB (`npm run images:check`).
+- [ ] Every image inside its byte budget; `out/images` ≤ 24 MB (`npm run images:check`).
 - [ ] `out/` contains no unreferenced file over 1 MB.
 - [ ] No `"use client"` without a stated reason.
 - [ ] CLS reserves intact for every new block; every `<img>` has width/height.
@@ -112,7 +112,7 @@ a service page and a location page, not just the homepage.
 
 ```bash
 find out -name '*.js' -size +1M -exec ls -lh {} \;   # expect nothing
-du -sh out out/images                                 # out/images ≤ 20 MB
+du -sh out out/images                                 # out/images ≤ 24 MB
 grep -c 'rel="preload"' out/index.html                # the two Hebrew faces
 grep -c 'fetchpriority="high"' out/services/roof-sealing/index.html   # expect 1
 npm run images:check

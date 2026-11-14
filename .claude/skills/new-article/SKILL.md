@@ -24,8 +24,9 @@ description: Publish a Hebrew knowledge-hub article under /blog/[slug]/ — the 
 >   topic cluster in `clusters`. The module throws at build time if a guide is in no cluster.
 > - Every guide links its related services and one or two cities **in copy**, and one other guide.
 >   `relatedServices` / `relatedCities` generate the links back from those pages.
-> - Six guides are written and unregistered (2026-11-13): compare the files in `content/articles/`
->   with the `articles` array in `index.ts` before writing a new topic.
+> - Fourteen guides are published since 2026-11-14 (six were added that day, once their images
+>   were rendered). Compare the files in `content/articles/` with the `articles` array in
+>   `index.ts` before writing a new topic — an unregistered file there is a guide waiting for images.
 
 `/blog/` exists as a **stub** — `app/blog/page.tsx` renders "תכני הבלוג בדרך 🔶" and sits in the
 sitemap, indexable. So the first decision is not what to write; it is whether the hub ships at all.

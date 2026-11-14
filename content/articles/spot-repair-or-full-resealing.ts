@@ -1,22 +1,17 @@
 import type { Article } from "./types";
 
 /**
- * WRITTEN 2026-11-13, NOT PUBLISHED — it is not registered in content/articles/index.ts, so it has
- * no route, no sitemap entry and no link pointing at it. It sits in this folder (not in a
- * subfolder) because the Media Studio image toolkit discovers guides here, and its two images are
- * being made first: the images gate fails the build on a content page with fewer than two
- * (manifest `gates.minPerContentPage`).
- *
- * TO PUBLISH, after its `lead` and `mid` images are approved and installed: set both dates to the
- * publishing day, register it in index.ts (the `articles` array AND a cluster), then `npm run gate`.
+ * Written 2026-11-13 and registered in content/articles/index.ts the same day, once its `lead` and
+ * `mid` images were rendered (CLAUDE.md §14). The images gate still requires both to be approved
+ * and installed before a build that includes this guide can ship.
  */
 export const article: Article = {
   slug: "spot-repair-or-full-resealing",
   title: "תיקון מקומי או איטום מלא — מתי מספיק לתקן רק את המקום שדולף?",
   description:
     "תיקון מקומי מספיק רק כשהכשל ממוקד והשכבה שסביבו עדיין צמודה למשטח — איך מבחינים בזה על הגג, איך משווים בין הצעה לטלאי להצעה לאיטום מלא ומה לבקש בכתב.",
-  datePublished: "2026-11-13",
-  dateModified: "2026-11-13",
+  datePublished: "2026-11-14",
+  dateModified: "2026-11-14",
   relatedServices: ["leak-detection", "roof-sealing", "roof-tarring"],
   relatedCities: ["rosh-haayin", "azor"],
   blocks: [

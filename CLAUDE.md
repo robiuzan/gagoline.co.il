@@ -135,7 +135,7 @@ app/
   not-found.tsx           # 404
   services/               # index + [service] × 8
   areas/                  # hub (shipped 2026-08-24) + [city] × 23
-  blog/                   # index + [slug] × 8 guides (content/articles/)
+  blog/                   # index + [slug] × 14 guides (content/articles/)
   about/ contact/ pricing/ faq/ reviews/ gallery/ thank-you/
   privacy/ accessibility/ terms/
 components/
@@ -153,7 +153,7 @@ lib/
   images.ts        # manifest validator + imagesFor/imageFor/stripFor/galleryServiceNames; honours IMAGES_DRAFT
   utils.ts         # cn()
 content/
-  articles/        # the 8 guides (typed blocks, incl. { kind: "figure" } and { kind: "prices" });
+  articles/        # the 14 guides (typed blocks, incl. { kind: "figure" } and { kind: "prices" });
                    #   index.ts registers them and groups them into topic clusters
                    #   a guide file NOT registered in index.ts is written but unpublished (no route) —
                    #   it waits there for its 2 approved images (§14); the image toolkit finds it in this folder
@@ -175,8 +175,8 @@ deploy/            # dead WebDAV deploy shim (§10) — kept until deletion is c
 Place by responsibility: reusable presentation primitive → `ui/`; page section → `marketing/`;
 structural chrome → `layout/`.
 
-**Route count: 54 emitted, 51 in the sitemap** (2026-10-14; the difference is `/404/` plus the two
-noindexed routes, `/reviews/` and `/thank-you/`).
+**Route count: 60 emitted, 57 in the sitemap** (2026-11-14, with the six guides published that day; the
+difference is `/404/` plus the two noindexed routes, `/reviews/` and `/thank-you/`).
 
 ---
 
@@ -463,6 +463,7 @@ newest item.
 | 5   | **The four supplied images were AI-made.** Everywhere: "owner-supplied, AI-made" — never "verified real"                                                                                                                                                        |
 | 6   | **Homepage top:** a 3-image strip directly under the hero; the hero stays text + lead form                                                                                                                                                                      |
 | 7   | **Spend:** Media Studio's Gemini key; `gemini-3-pro-image` for frames with people (`gemini-nano-banana-2.1` without); hard cap US$50                                                                                                                            |
+| 8   | **Budget (2026-11-13, in chat):** `out/images` ≤ 24 MB (`gates.maxTotalBytes`), raised from 20 MB when the six new guides needed ~21 MB with the retired files still kept. Visitors are held by the 900 KB per-page cap, not by this one                        |
 
 Defaults, changeable without the owner: renderings never in `og:image`, JSON-LD or the Google
 Business Profile; no IPTC/C2PA marker (`metadataLabel: false`; Google's SynthID stays in the pixels

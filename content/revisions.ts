@@ -22,7 +22,7 @@
  */
 export const revisions = {
   /** Fallback for any route not listed below. Also the "site last touched" date. */
-  site: "2026-11-13",
+  site: "2026-11-14",
 
   // 2026-11-13: the confirmed price ranges and the copy written around them. The homepage gained
   // its first answer block and the grouped services section; every service page gained its
@@ -37,7 +37,7 @@ export const revisions = {
   "/faq/": "2026-11-13",
   "/contact/": "2026-10-28",
   "/gallery/": "2026-10-28",
-  "/blog/": "2026-11-13",
+  "/blog/": "2026-11-14",
   "/privacy/": "2026-08-24",
   "/accessibility/": "2026-08-24",
   "/terms/": "2026-08-24",

@@ -1,22 +1,17 @@
 import type { Article } from "./types";
 
 /**
- * WRITTEN 2026-11-13, NOT PUBLISHED — it is not registered in content/articles/index.ts, so it has
- * no route, no sitemap entry and no link pointing at it. It sits in this folder (not in a
- * subfolder) because the Media Studio image toolkit discovers guides here, and its two images are
- * being made first: the images gate fails the build on a content page with fewer than two
- * (manifest `gates.minPerContentPage`).
- *
- * TO PUBLISH, after its `lead` and `mid` images are approved and installed: set both dates to the
- * publishing day, register it in index.ts (the `articles` array AND a cluster), then `npm run gate`.
+ * Written 2026-11-13 and registered in content/articles/index.ts the same day, once its `lead` and
+ * `mid` images were rendered (CLAUDE.md §14). The images gate still requires both to be approved
+ * and installed before a build that includes this guide can ship.
  */
 export const article: Article = {
   slug: "active-leak-in-winter",
   title: "יש נזילה מהתקרה באמצע הגשם — מה עושים עכשיו?",
   description:
     "מה עושים מיד כשיש נזילה מהתקרה בגשם — ניתוק חשמל, איסוף ותיעוד, בלי לעלות לגג רטוב — וגם מה העיתוי שלה מגלה, מה אפשר לתקן באמצע החורף ומה לומר לקבלן בטלפון.",
-  datePublished: "2026-11-13",
-  dateModified: "2026-11-13",
+  datePublished: "2026-11-14",
+  dateModified: "2026-11-14",
   relatedServices: ["leak-detection", "roof-sealing", "balcony-sealing"],
   relatedCities: ["ramat-hasharon", "kiryat-ono"],
   blocks: [
@@ -109,6 +104,9 @@ export const article: Article = {
         "בחלון יבש של כמה ימים: איטום מלא, הלחמת יריעות, זיפות, ציפוי ותיקון שיפועים. כל אלה נקשרים למשטח, ושכבה שנפרשת על משטח לח מתנפחת ומתנתקת כשהלחות שנלכדה מתחתיה מתאדה.",
       ],
     },
+    // The mid image (a temporary weighted cover in a break between showers) illustrates the second
+    // item of the list above, so it sits here, not under the phone-call heading (review, 2026-11-13).
+    { kind: "figure", slot: "mid" },
     {
       kind: "rich",
       parts: [
@@ -145,7 +143,6 @@ export const article: Article = {
       level: 2,
       text: "מה לומר לקבלן בטלפון כדי שהביקור הראשון יועיל?",
     },
-    { kind: "figure", slot: "mid" },
     {
       kind: "paragraph",
       text: "ספרו את מה שראיתם, לא את מה שאתם מנחשים: איפה המים יורדים, מתי הם התחילו ביחס לגשם, איזה גג יש מעליכם ומה השתנה בו לאחרונה. כמה דקות של פרטים כאלה קובעות אם הביקור הראשון יתחיל במקום הנכון.",

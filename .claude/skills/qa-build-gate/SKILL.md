@@ -25,7 +25,7 @@ npm run lint && npm run typecheck && npm run format:check && npm run build
 **The `rm -rf .next` matters.** A polluted `.next/` — usually a `next dev` run's artifacts surviving
 into the export — has shipped ~14 MB of dev-only chunks per deploy on sibling fleet sites. This repo is
 clean (no JS over 1 MB; `out/` was 4.9 MB before images, 12 MB on 2026-10-18 with the carried
-`_next/static` chunks, and grows by the approved images — `out/images` ≤ 20 MB is gate-held); the clean
+`_next/static` chunks, and grows by the approved images — `out/images` ≤ 24 MB is gate-held); the clean
 build is what keeps it that way.
 Deleting files out of `out/` afterwards is never the fix.
 
@@ -137,7 +137,7 @@ expected. `links:check --strict` enforces a floor of 4 inbound links per route (
 
 ```bash
 find out -name '*.js' -size +1M -exec ls -lh {} \;    # expect nothing
-du -sh out out/images                                  # 12 MB on 2026-10-18 + the images; out/images ≤ 20 MB is gate-held
+du -sh out out/images                                  # 12 MB on 2026-10-18 + the images; out/images ≤ 24 MB is gate-held
 ```
 
 ## 11. Images
@@ -149,7 +149,7 @@ test -f out/.images-draft && echo "DRAFT BUILD - stop"  # expect nothing
 grep -rL 'data-images-notice="footer"' out --include=index.html          # expect nothing
 grep -c 'fetchpriority="high"' out/services/roof-sealing/index.html      # expect 1
 grep -o '<img[^>]*/images/[^>]*>' out/areas/tel-aviv/index.html | wc -l  # expect 2 once installed
-find out/images -type f | wc -l; du -sh out/images                       # every file placed; ≤ 20 MB
+find out/images -type f | wc -l; du -sh out/images                       # every file placed; ≤ 24 MB
 ```
 
 `check-images-out.mjs` runs in `postbuild` after `seo-assert` and before `keep-previous-assets`, and
@@ -164,7 +164,7 @@ width/height or with an empty alt unless `aria-hidden`; a `_candidates` or `reje
 **an unreferenced file under `public/images/`** (except `retired` ≤ 60 days); a page under
 `gates.minPerContentPage` images or over 900 KB of images; zero or two `fetchpriority="high"`, or one
 that is not the first content image; a `/images/` path inside `application/ld+json` or `og:image`; a
-missing disclosure marker (`footer` on every page, `gallery`, `about`); `out/images` over 20 MB; a
+missing disclosure marker (`footer` on every page, `gallery`, `about`); `out/images` over 24 MB; a
 file shared by two `/areas/*` pages. It prints a per-route coverage table. The full list is skill
 `page-imagery` §8; the second-opinion pass that no script can do is agent `image-qa-reviewer`.
 
