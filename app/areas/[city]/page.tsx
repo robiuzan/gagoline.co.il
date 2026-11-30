@@ -33,6 +33,9 @@ export function generateStaticParams(): { city: CitySlug }[] {
  * instead of one template with a name swapped in. Capped rather than truncated mid-word.
  */
 function metaDescription(citySlug: CitySlug): string {
+  // A city that carries its own written description (cityDepth[...].metaDescription) uses it as is.
+  const own = cityDepth[citySlug].metaDescription;
+  if (own) return own;
   const first = (cityDepth[citySlug].answerA.split(". ")[0] ?? "").replace(/[.,]$/, "");
   // The longest closing clause that keeps the description within 160 characters. With the one
   // fixed tail, eight cities ran to 176–193 characters and were cut mid-sentence in results.
@@ -142,7 +145,7 @@ export default function AreaPage({ params }: { params: { city: string } }) {
             {main && <Figure image={main} priority className="mt-6" />}
 
             <h2 className="mt-10 font-heading text-xl font-bold text-primary">
-              הגגות ש{city.name} בנויה מהם
+              {`הגגות ש${city.name} בנויה מהם`}
             </h2>
             {depth.stock.map((p, i) => (
               <Prose key={i} parts={p} className="mt-4 text-gray-700" />
@@ -150,14 +153,26 @@ export default function AreaPage({ params }: { params: { city: string } }) {
             {detail && <Figure image={detail} priority={!main} className="mt-6" />}
 
             <h2 className="mt-10 font-heading text-xl font-bold text-primary">
-              תנאי הסביבה ב{city.name}
+              {`תנאי הסביבה ב${city.name}`}
             </h2>
             <p className="mt-3 text-gray-700">{depth.exposure}</p>
+
+            {/* Extra sections a city carries in its own depth entry: final-wording H2 + RichText. */}
+            {depth.extraSections?.map((section) => (
+              <div key={section.heading}>
+                <h2 className="mt-10 font-heading text-xl font-bold text-primary">
+                  {section.heading}
+                </h2>
+                {section.paragraphs.map((p, i) => (
+                  <Prose key={i} parts={p} className="mt-4 text-gray-700" />
+                ))}
+              </div>
+            ))}
 
             {/* Priority services carry a city-specific REASON. This is the service↔city edge with
                 something to say, rather than 8 identical tiles repeated on 23 pages. */}
             <h2 className="mt-10 font-heading text-xl font-bold text-primary">
-              השירותים המבוקשים ביותר ב{city.name}
+              {`השירותים המבוקשים ביותר ב${city.name}`}
             </h2>
             <ul className="mt-5 space-y-3">
               {priority.map(({ card, why }) => (
@@ -182,7 +197,7 @@ export default function AreaPage({ params }: { params: { city: string } }) {
             </ul>
 
             <h3 className="mt-8 font-heading text-base font-bold text-primary">
-              שירותים נוספים שאנחנו מבצעים ב{city.name}
+              {`שירותים נוספים שאנחנו מבצעים ב${city.name}`}
             </h3>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {otherServices.map((s) => (
@@ -225,7 +240,7 @@ export default function AreaPage({ params }: { params: { city: string } }) {
             )}
 
             <h2 className="mt-10 font-heading text-xl font-bold text-primary">
-              שאלות נפוצות — איטום גגות ב{city.name}
+              {`שאלות נפוצות — איטום גגות ב${city.name}`}
             </h2>
             <dl className="mt-4 space-y-5">
               {depth.faqs.map((f) => (
@@ -267,7 +282,7 @@ export default function AreaPage({ params }: { params: { city: string } }) {
         {/* City → city edge. Before this, city pages linked to no other city. */}
         <div className="mt-14 border-t border-gray-100 pt-10">
           <h2 className="font-heading text-xl font-bold text-primary">
-            אנחנו עובדים גם בסביבת {city.name}
+            {`אנחנו עובדים גם בסביבת ${city.name}`}
           </h2>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {nearby.map((c) => (

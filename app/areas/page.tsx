@@ -5,6 +5,7 @@ import { regions, citiesInRegion, inCity } from "@/lib/site-config";
 import { areasContent, serviceCards } from "@/lib/content";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Section } from "@/components/ui/Section";
+import { Prose } from "@/components/ui/Prose";
 import { FieldStrip } from "@/components/marketing/FieldStrip";
 import { FinalCta } from "@/components/marketing/FinalCta";
 
@@ -50,6 +51,7 @@ export default function AreasPage() {
               {p}
             </p>
           ))}
+          <Prose parts={areasContent.featured} className="mt-4 text-gray-700" />
           {/* One roof archetype per region (contract §2: strip-1..3) — never a city, in frame or in words. */}
           <FieldStrip route="/areas/" cols={3} className="mt-8" />
         </div>

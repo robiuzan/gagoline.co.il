@@ -5,6 +5,7 @@ import { stripFor } from "@/lib/images";
 import { webSiteJsonLd, faqJsonLd, jsonLdScript } from "@ishub/site-kit/seo";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
+import { Prose } from "@/components/ui/Prose";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Hero } from "@/components/marketing/Hero";
 import { FieldStrip } from "@/components/marketing/FieldStrip";
@@ -69,6 +70,9 @@ export default function HomePage() {
               <div key={block.q}>
                 <h2 className="font-heading text-xl font-bold text-primary">{block.q}</h2>
                 <p className="mt-3 text-lg leading-relaxed text-gray-700">{block.a}</p>
+                {block.more && (
+                  <Prose parts={block.more} className="mt-3 text-gray-700" />
+                )}
               </div>
             ))}
           </div>

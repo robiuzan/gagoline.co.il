@@ -29,7 +29,7 @@ export const revisions = {
   // quick facts, price, work steps and buyer's guide; /pricing/ and the first FAQ lead with the
   // ranges; /blog/ is grouped by topic. /areas/ and the city pages changed in navigation only (the
   // trust row, the sub-region list), which is not a change of content — their date stays.
-  "/": "2026-11-13",
+  "/": "2026-11-30",
   "/services/": "2026-11-13",
   "/areas/": "2026-10-28",
   "/about/": "2026-10-28",
@@ -38,6 +38,11 @@ export const revisions = {
   "/contact/": "2026-10-28",
   "/gallery/": "2026-10-28",
   "/blog/": "2026-11-14",
+  // 2026-11-30: SEO work order. Only these routes gained copy (in-text links to /areas/tel-aviv/ and
+  // the added city sections), so they get their own date instead of moving the whole /areas/ silo.
+  "/areas/tel-aviv/": "2026-11-30",
+  "/areas/raanana/": "2026-11-30",
+  "/services/roof-sealing/": "2026-11-30",
   "/privacy/": "2026-08-24",
   "/accessibility/": "2026-08-24",
   "/terms/": "2026-08-24",

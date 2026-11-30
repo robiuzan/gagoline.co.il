@@ -6,6 +6,7 @@
  * 🔶 = assumption from the brief; confirm with client (esp. prices, stats, testimonials).
  */
 import { services, siteConfig, type RegionId, type ServiceSlug } from "@/lib/site-config";
+import type { RichText } from "@/lib/service-depth";
 
 export type IconName =
   | "ShieldCheck"
@@ -468,6 +469,13 @@ export const areasContent = {
     "לגג בתל אביב ולגג בכפר סבא קוראים אותו דבר, אבל הם כמעט אף פעם לא אותה עבודה. סוג הגג, הגיל שלו, ומה שכבר נעשה עליו בעבר — כל אלה משתנים מאזור לאזור, והם שקובעים איזו שיטת איטום בכלל מתאימה.",
     "לכן הביקור הראשון אצלנו הוא תמיד אבחון ולא הצעת מחיר בטלפון. אנחנו עולים לגג, מבינים מאיפה המים באמת נכנסים, ורק אז אומרים מה צריך לעשות וכמה זה עולה.",
   ],
+
+  /** A paragraph with an in-copy link, rendered after `intro` (RichText, anchor policy §9). */
+  featured: [
+    "בתל אביב ויפו רוב הגגות הם גגות בטון שטוחים, ובבניינים משותפים ההחלטה על העבודה עוברת בדרך כלל דרך ועד הבית. את הפרטים ראו בעמוד ",
+    { text: "איטום גגות בתל אביב ויפו", href: "/areas/tel-aviv/" },
+    ".",
+  ] as RichText,
 
   /** One line of built-environment character per sub-region. Public architectural fact. */
   regionNotes: {
@@ -941,16 +949,22 @@ export const relatedServices: Record<ServiceSlug, readonly ServiceSlug[]> = {
  * in the price table and in the first FAQ — and a third copy of the same sentence made this block
  * a near-duplicate of the core service page's. The second block is the original, unchanged.
  */
-export const homeAnswers = [
+export const homeAnswers: readonly { q: string; a: string; more?: RichText }[] = [
   {
     q: "מה כולל איטום גגות בתל אביב ובמרכז?",
     a: `איטום גגות ב${siteConfig.name}, בתל אביב ובאזור המרכז, מתחיל באיתור מקור הנזילה וממשיך בהכנת המשטח, בפריסת שכבת האיטום ובטיפול במעקות, בנקזים ובמעברי הצנרת. השיטה — זיפות, יריעות ביטומניות או ציפוי אלסטומרי — נקבעת לפי סוג הגג ומצב השכבה הקיימת, והמחיר נקבע לפי השיטה. איטום גג פרטי טיפוסי נמשך בין יום אחד לשלושה ימי עבודה, בחלון ללא גשם, ומסתיים באחריות בכתב.`,
+    /** A follow-on paragraph with an in-copy link (RichText), rendered under the answer. */
+    more: [
+      "הגגות בתל אביב מרכזים שכבות בנייה משנות השלושים ועד ימינו, ורובם גגות בטון שטוחים. על מה שמאפיין את העבודה בעיר, בבניינים משותפים ובנזילה פעילה בחורף, אפשר לקרוא בעמוד ",
+      { text: "איטום גגות בתל אביב", href: "/areas/tel-aviv/" },
+      ".",
+    ],
   },
   {
     q: "איך בוחרים קבלן לאיטום גג?",
     a: "לפני שאוטמים צריך לדעת מאיפה המים נכנסים. קבלן שנוקב במחיר בטלפון, בלי לראות את הגג, מנחש — ולכן גם טועה. אנחנו מגיעים לגג, מאתרים את נקודת החדירה, ומסבירים איזו שיטה מתאימה למשטח שלכם. ההצעה נמסרת בכתב, מפורטת לפי שלבים, ועם אחריות בכתב.",
   },
-] as const;
+];
 
 /**
  * The homepage service section, as a cluster instead of eight equal tiles.
