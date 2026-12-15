@@ -796,6 +796,8 @@ export const galleryContent = {
  * The consent line is a plain statement rather than a checkbox: a required checkbox is friction on
  * the site's third-priority conversion path, and the wording only restates what `/privacy/` already
  * commits to ("לצורך מתן מענה והצעת מחיר בלבד"). Do not widen it beyond what that page says.
+ * Since the 2026-12-15 lead-app rollout it also names the two places the details go (Web3Forms
+ * e-mail, the WebSquad lead system) and the Turnstile bot check — each is real code in LeadForm.
  */
 export const leadFormContent = {
   /**
@@ -812,7 +814,7 @@ export const leadFormContent = {
   },
   /** Split around the `/privacy/` link, which is rendered between `lead` and `tail`. */
   consent: {
-    lead: "בשליחת הטופס אתם מאשרים שנחזור אליכם בטלפון או בוואטסאפ. הפרטים משמשים למתן מענה והצעת מחיר בלבד, בהתאם ל",
+    lead: "בשליחת הטופס אתם מאשרים שנחזור אליכם בטלפון או בוואטסאפ. הפרטים נשלחים אלינו בדוא״ל, דרך שירות הטפסים Web3Forms, ונשמרים במערכת ניהול הפניות שלנו, WebSquad. בטופס פועלת בדיקת הגנה מרובוטים של Cloudflare, Turnstile. הפרטים משמשים למתן מענה והצעת מחיר בלבד, בהתאם ל",
     linkLabel: "מדיניות הפרטיות",
     tail: ".",
   },

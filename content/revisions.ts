@@ -43,7 +43,7 @@ export const revisions = {
   "/areas/tel-aviv/": "2026-11-30",
   "/areas/raanana/": "2026-11-30",
   "/services/roof-sealing/": "2026-11-30",
-  "/privacy/": "2026-08-24",
+  "/privacy/": "2026-12-15",
   "/accessibility/": "2026-08-24",
   "/terms/": "2026-08-24",
 } as const;
